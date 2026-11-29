@@ -1,5 +1,8 @@
 <?php
 $orders = get_orders( $db );
+if ( isset( $_GET["delete"] ) ) {
+    delete_order( intval( $_GET["delete"] ), $db );
+}
 ?>
 
 <h3>Tilaukset</h3>
@@ -8,6 +11,7 @@ $orders = get_orders( $db );
     <tr>
         <th>Yritys</th>
         <th>Kommentti</th>
+        <th>Toiminnot</th>
     </tr>
     <?php
 foreach (  $orders as $order ) {
@@ -15,6 +19,11 @@ foreach (  $orders as $order ) {
        <tr>
             <td>'. htmlspecialchars( $order->company ) . '</td>
             <td>'. htmlspecialchars( $order->comment ) . '</td>
+             <td>
+                <a href="/index.php?page=orders&delete=' . intval( $order->id ) . '">Poista</a> /
+                <a href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
+            </td>
+            
        </tr>
      ';
 }

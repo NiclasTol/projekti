@@ -78,6 +78,8 @@ function username_exists( string $username, PDO $db ): bool {
     }
 }
 
+
+
 function add_user ( User $user, PDO $db ): int {
     $stmt = $db->prepare( "
     INSERT INTO users (
@@ -140,4 +142,57 @@ $stmt ->execute( [
    return $user ["id"];
 }
 
+function get_user( int $user_id, PDO $db ): ?User {
+    $stmt = $db->prepare( "SELECT id, username, password FROM users WHERE id = :id LIMIT 1" );
+    $stmt->execute( [ ":id" => $user_id ] );
+    $result = $stmt->fetch( PDO::FETCH_ASSOC );
+
+    if( ! $result ) {
+        return null;
+    }
+
+    return new User (
+        username: $result["username"],
+        password: $result["password"],
+        id: $result["id"],
+    );
+}
+
+function update_user( User $user, PDO $db ): void {
+    $stmt = $db->prepare( "UPDATE users SET username = :username WHERE id = :id" );
+    $stmt->execute( [
+        ":username" => $user->username,
+        ":id" => $user->id,
+    ] );
+}
+
+function get_order( int $order_id, PDO $db ): ?Order {
+    $stmt = $db->prepare( "SELECT id, company, comment FROM orders WHERE id = :id LIMIT 1" );
+    $stmt->execute( [ ":id" => $order_id ] );
+    $result = $stmt->fetch( PDO::FETCH_ASSOC );
+
+    if( ! $result ) {
+        return null;
+    }
+
+    return new Order (
+        company: $result["company"],
+        comment: $result["comment"],
+        id: $result["id"],
+    );
+}
+
+function update_order( Order $order, PDO $db ): void {
+    $stmt = $db->prepare( "UPDATE orders SET company = :company, comment = :comment WHERE id = :id" );
+    $stmt->execute( [
+        ":company" => $order->company,
+        ":comment" => $order->comment,
+        ":id" => $order->id,
+    ] );
+}
+
+function delete_order( int $order_id, PDO $db ): void {
+    $stmt = $db->prepare( "DELETE FROM orders WHERE id = :id" );
+    $stmt->execute( [ ":id" => $order_id ] );
+}
 
