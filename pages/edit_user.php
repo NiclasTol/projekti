@@ -1,6 +1,5 @@
 <?php
-$message = "";
-$user = get_user( intval( $_GET["id"] ?? 0 ), $db );
+$user = get_user( Request::get_int( "id" ), $db );
 
 if( ! $user ) {
     echo "Käyttäjää ei löydy";
@@ -11,9 +10,9 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $username = trim( Request::post_string( "username" ) );
 
     if( strlen( $username ) < 4 ) {
-        $message = "Käyttäjänimi on liian lyhyt";
+        FlashMessages::add( "Käyttäjänimi on liian lyhyt" ) ;
     } elseif( $username !== $user->username && username_exists( $username, $db ) ) {
-        $message = "Käyttäjänimi on jo käytössä";
+        FlashMessages::add( "Käyttäjänimi on jo käytössä" );
     } else {
         $user = new User(
             username: $username,
@@ -22,13 +21,15 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         update_user( $user, $db );
-        $message = "Muutokset tallennettu";
+        FlashMessages::add( "Muutokset tallennettu" );
     }
+
+    header( "Location: /index.php?page=users" );
+    exit;
 }
 ?>
 
 <h3>Muokkaa käyttäjää</h3>
-<?php echo $message; ?>
 <form method="post">
     Käyttäjänimi: <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
     <button>Tallenna muutokset</button>

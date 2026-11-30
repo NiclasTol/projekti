@@ -31,7 +31,40 @@ function get_orders( $db ) {
     return $orders;
 }
 
-function add_order( Order $order, $db ) {
+/**
+ * @return array<OrderRow>
+ */
+function get_order_rows( int $order_id, PDO $db ): array {
+    $stmt = $db->prepare( "SELECT id, description, quantity, unit_price FROM order_rows WHERE order_id = :order_id" );
+
+    $stmt->execute( [
+        ":order_id" => $order_id,
+    ] );
+
+    $results = $stmt->fetchAll( PDO::FETCH_ASSOC );
+
+    $order_rows = [];
+
+    foreach( $results as $result ) {
+        $order_row = new OrderRow (
+            description: $result["description"],
+            quantity: $result["quantity"],
+            unit_price: $result["unit_price"],
+            id: $result["id"],
+        );
+
+        $order_rows[] = $order_row;
+    }
+
+    return $order_rows;
+}
+
+
+
+/**
+ * @param array<OrderRow> $order_rows
+ */
+function add_order( Order $order, array $order_rows, PDO $db ) {
     $stmt = $db->prepare(
         "INSERT INTO orders (company, comment) VALUES (:company, :comment)"
     );
@@ -39,6 +72,30 @@ function add_order( Order $order, $db ) {
         ":company" => $order->company,
         ":comment" => $order->comment,
     ]);
+
+    $id = (int) $db->lastInsertId();
+
+    foreach( $order_rows as $row ) {
+        $stmt = $db->prepare(
+            "INSERT INTO order_rows (
+                order_id,
+                description,
+                quantity,
+                unit_price
+        ) VALUES (
+                :order_id,
+                :description,
+                :quantity,
+                :unit_price
+        )"
+    );
+        $stmt->execute([
+        ":order_id" => $id,
+        ":description" => $row->description,
+        ":quantity" => $row->quantity,
+        ":unit_price" => $row->unit_price,
+    ]);
+    }
 }
 
 

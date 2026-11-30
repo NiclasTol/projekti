@@ -9,4 +9,9 @@ class Request {
 
         return $value;
     }
+
+
+    public static function get_int( string $param): int {
+       return intval( $_GET[$param] ?? 0 );
+    }
 }

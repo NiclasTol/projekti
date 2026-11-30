@@ -28,6 +28,8 @@ if( isset( $_GET["logout"] ) ) {
 </p>
 
 <?php
+FlashMessages::show();
+
 $page = $_GET["page"] ?? "home";
 $page = preg_replace( "/[^a-z0-9_]/", "", $page );
 $page_file = __DIR__ . "/../pages/" . $page . ".php";

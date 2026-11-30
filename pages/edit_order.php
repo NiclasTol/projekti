@@ -1,6 +1,6 @@
 <?php
 $message = "";
-$order = get_order( intval( $_GET["id"] ?? 0 ), $db );
+$order = get_order( Request::get_int( "id" ), $db );
 
 if( ! $order ) {
     echo "Tilausta ei löydy";
