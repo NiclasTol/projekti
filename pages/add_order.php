@@ -8,7 +8,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $order_rows = [];
 
     foreach( $_POST["description"] as $i => $description ) {
-        $quantityt = floatval ($_POST["quantiyt"][$i] ?? 0);
+        $quantityt = floatval ($_POST["quantity"][$i] ?? 0);
         $unit_price = floatval( $_POST["unit_price"][$i]  ?? 0);
 
         $order_row = new OrderRow(

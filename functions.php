@@ -35,7 +35,7 @@ function get_orders( $db ) {
  * @return array<OrderRow>
  */
 function get_order_rows( int $order_id, PDO $db ): array {
-    $stmt = $db->prepare( "SELECT id, description, quantity, unit_price FROM order_rows WHERE order_id = :order_id" );
+    $stmt = $db->prepare( "SELECT id, order_id, description, quantity, unit_price FROM order_rows WHERE order_id = :order_id" );
 
     $stmt->execute( [
         ":order_id" => $order_id,
@@ -51,6 +51,7 @@ function get_order_rows( int $order_id, PDO $db ): array {
             quantity: $result["quantity"],
             unit_price: $result["unit_price"],
             id: $result["id"],
+            order_id: $result["order_id"],
         );
 
         $order_rows[] = $order_row;

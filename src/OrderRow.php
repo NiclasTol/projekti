@@ -6,5 +6,6 @@ class OrderRow {
         public float $quantity,
         public float $unit_price,
         public ?int $id = null,
+        public ?int $order_id = null,
     ) {}
 }
