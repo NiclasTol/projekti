@@ -1,16 +1,14 @@
 <?php
-$message = "";
-
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $username = trim( Request::post_string( "username" ) );
     $password = trim( Request::post_string( "password" ) );
 
     if( strlen( $username ) < 4 ) {
-        $message= "käyttäjänimi on liian lyhyt";
+        FlashMessages::add("käyttäjänimi on liian lyhyt");
     } elseif( strlen( $password ) < 8 ) {
-        $message = "salasana on liian lyhyt";
+        FlashMessages::add("salasana on liian lyhyt");
     } elseif( username_exists( $username, $db ) ) {
-        $message = "Käyttäjänimi on jo käytössä";
+        FlashMessages::add("Käyttäjänimi on jo käytössä");
     } else {
         $user = new User(
             username: $username,
@@ -18,13 +16,13 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
         );
             add_user( $user, $db );
-            $message = "käyttäjä lisätty";
+            FlashMessages::add("käyttäjä lisätty");
    }
 }
 ?>
 
 <h3>Lisää käyttäjä</h3>
-<?php echo $message;
+<?php FlashMessages::show()
  ?>
 <form method='post'>
     

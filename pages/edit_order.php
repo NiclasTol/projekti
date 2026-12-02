@@ -1,5 +1,5 @@
 <?php
-$message = "";
+
 $order_id = Request::get_int( "id" );
 
 $order = get_order($order_id,  $db );
@@ -51,7 +51,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 ?>
 
 <h3>Muokkaa tilausta</h3>
-<?php echo $message; ?>
+<?php FlashMessages::show() ?>
 <form method="post">
     Yritys: <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" /><br />
     Kommentti: <input type="text" name="comment" value="<?php echo htmlspecialchars( $order->comment ); ?>" /><br />

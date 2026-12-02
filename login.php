@@ -1,16 +1,13 @@
 <?php 
 
-
-
-$message = "";
  
     if ( isset( $_POST["username"]) && isset( $_POST ["password"] ) ) {
         $user_id = authenticate_user ( $_POST["username"], $_POST["password"], $db );
 
         if( !$user_id) {
-            $message = "Käyttäjätunnus tai salasana väärin";         
+            FlashMessages::add("Käyttäjätunnus tai salasana väärin" );       
         } else {
-            $message = "Tervetuloa!";
+            FlashMessages::add( "Tervetuloa!" );
             $_SESSION["user_id"] = $user_id;
 
               header ( "Location: /");
@@ -84,7 +81,7 @@ button:hover {
 <button type="submit">Kirjaudu</button>
 
 <p id="viesti">
-        <?php echo $message;  ?>
+        <?php FlashMessages::show();  ?>
     
        
 </p>
