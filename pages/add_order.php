@@ -8,12 +8,16 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $order_rows = [];
 
     foreach( $_POST["description"] as $i => $description ) {
-        $quantityt = floatval ($_POST["quantity"][$i] ?? 0);
+        $quantity = floatval ($_POST["quantity"][$i] ?? 0);
         $unit_price = floatval( $_POST["unit_price"][$i]  ?? 0);
+
+          if( $description === "" && $quantity == 0 && $unit_price == 0 ) {
+            continue;
+        }
 
         $order_row = new OrderRow(
             description: $description,
-            quantity: $quantityt,
+            quantity: $quantity,
             unit_price: $unit_price,
         );
 
@@ -54,29 +58,20 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             <th>Nimike</th>
             <th>Määrä</th>
             <th>Hinta</th>
+            <th>Poista</th>
         </tr>
         <tr class="order-row">
             <td><input type="text" name="description[]" /></td>
             <td><input type="text" name="quantity[]" size="5" /></td>
             <td><input type="text" name="unit_price[]" size="5" /></td>
+            <td><a href="#" class="delete-row">Poista</a></td>
         </tr>
-        <tr>
-            <td colspan="3"><button id="add-row">Lisää rivi</button></td>
+        <tr id="add-row-tr">
+            <td colspan="4"><button id="add-row">Lisää rivi</button></td>
         </tr>
     </table>
 
     <button> Lisää tilaus </button>
 </form>
 
-<script>
-    const add_row = document.querySelector ( " #add-row" );
-
-    add_row.addEventListener( "click", function( e ) {
-        e.preventDefault();
-
-        const rows = document.querySelectorAll( ".order-row" );
-        const row = rows[rows.length - 1];
-
-       row.insertAdjacentHTML( "afterend", row.outerHTML );
-    } );
-</script>
+<script src="/assets/js/orders.js"></script>

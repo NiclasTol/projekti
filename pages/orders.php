@@ -2,7 +2,12 @@
 $orders = get_orders( $db );
 if ( isset( $_GET["delete"] ) ) {
     delete_order( intval( $_GET["delete"] ), $db );
+
+    header( "location: /index.php?page=orders" );
+    exit;
 }
+
+$orders = get_orders( $db );
 ?>
 
 <h3>Tilaukset</h3>

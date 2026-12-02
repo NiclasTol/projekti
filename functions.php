@@ -239,15 +239,47 @@ function get_order( int $order_id, PDO $db ): ?Order {
         id: $result["id"],
     );
 }
+/**
+ * @param array<OrderRow> $order_rows
+ */
 
-function update_order( Order $order, PDO $db ): void {
+function update_order( Order $order, array $order_rows, PDO $db ): void {
     $stmt = $db->prepare( "UPDATE orders SET company = :company, comment = :comment WHERE id = :id" );
     $stmt->execute( [
         ":company" => $order->company,
         ":comment" => $order->comment,
         ":id" => $order->id,
     ] );
+
+    $stmt = $db->prepare( "DELETE FROM order_rows WHERE order_id = :id" );
+    $stmt->execute(  [
+        ":id" => $order->id,
+    ] );
+
+    
+    foreach( $order_rows as $row ) {
+        $stmt = $db->prepare(
+            "INSERT INTO order_rows (
+            order_id,
+            description,
+            quantity,
+            unit_price
+        ) VALUES (
+            :order_id,
+            :description,
+            :quantity,
+            :unit_price
+        )"
+    );
+        $stmt->execute([
+        ":order_id" => $order->id,
+        ":description" => $row->description,
+        ":quantity" => $row->quantity,
+        ":unit_price" => $row->unit_price,
+    ]);
+    }
 }
+
 
 function delete_order( int $order_id, PDO $db ): void {
     $stmt = $db->prepare( "DELETE FROM orders WHERE id = :id" );

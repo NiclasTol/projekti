@@ -1,5 +1,5 @@
 <?php
-$order_id = request::get_int( "id" );
+$order_id = Request::get_int( "id" );
 
 $order = get_order( $order_id, $db );
 $order_rows = get_order_rows( $order_id, $db );
