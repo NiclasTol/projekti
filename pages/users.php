@@ -10,6 +10,9 @@ if (  isset( $_GET["delete"] ) ) {
     } else {
         delete_user( $user_id, $db );
         FlashMessages::add("Käyttäjä poistettu");
+
+        header( "Location: /index.php?page=users" );
+    exit;
     }
 }
 

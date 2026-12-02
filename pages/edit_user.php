@@ -2,8 +2,10 @@
 $user = get_user( Request::get_int( "id" ), $db );
 
 if( ! $user ) {
-    echo "Käyttäjää ei löydy";
-    return;
+    FlashMessages::add( "Käyttäjää ei löydy" );
+
+    header( "Location: /index.php?page=users" );
+    exit;
 }
 
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
@@ -22,14 +24,15 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
         update_user( $user, $db );
         FlashMessages::add( "Muutokset tallennettu" );
-    }
 
-    header( "Location: /index.php?page=users" );
+        header( "Location: /index.php?page=users" );
     exit;
+    }
 }
 ?>
 
 <h3>Muokkaa käyttäjää</h3>
+<?php FlashMessages::show(); ?>
 <form method="post">
     Käyttäjänimi: <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
     <button>Tallenna muutokset</button>

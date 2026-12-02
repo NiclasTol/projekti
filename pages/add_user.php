@@ -17,6 +17,9 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
             add_user( $user, $db );
             FlashMessages::add("käyttäjä lisätty");
+            
+            header( "Location: /index.php?page=users" );
+    exit;
    }
 }
 ?>
