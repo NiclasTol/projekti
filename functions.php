@@ -224,6 +224,14 @@ function update_user( User $user, PDO $db ): void {
     ] );
 }
 
+function update_user_password( int $user_id, string $password, PDO $db ): void {
+    $stmt = $db->prepare( "UPDATE users SET password = :password WHERE id = :id" );
+    $stmt->execute( [
+        ":password" => password_hash( $password, PASSWORD_DEFAULT ),
+        ":id" => $user_id,
+    ] );
+}
+
 function get_order( int $order_id, PDO $db ): ?Order {
     $stmt = $db->prepare( "SELECT id, company, comment FROM orders WHERE id = :id LIMIT 1" );
     $stmt->execute( [ ":id" => $order_id ] );

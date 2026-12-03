@@ -10,11 +10,15 @@ if( ! $user ) {
 
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $username = trim( Request::post_string( "username" ) );
+    $password = trim( Request::post_string( "password" ) );
+
 
     if( strlen( $username ) < 4 ) {
         FlashMessages::add( "Käyttäjänimi on liian lyhyt" ) ;
     } elseif( $username !== $user->username && username_exists( $username, $db ) ) {
         FlashMessages::add( "Käyttäjänimi on jo käytössä" );
+    } elseif ( strlen( $password ) > 0 && strlen( $password ) <8 ) {
+        FlashMessages::add ( "salasana on liian lyhyt" );
     } else {
         $user = new User(
             username: $username,
@@ -23,6 +27,10 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         update_user( $user, $db );
+        if( strlen( $password ) >0 ) {
+            update_user_password( $user->id, $password, $db );
+        }
+
         FlashMessages::add( "Muutokset tallennettu" );
 
         header( "Location: /index.php?page=users" );
@@ -35,5 +43,6 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <?php FlashMessages::show(); ?>
 <form method="post">
     Käyttäjänimi: <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
+    Uusi salasana: <input type="password" name="password" /><br />
     <button>Tallenna muutokset</button>
 </form>
