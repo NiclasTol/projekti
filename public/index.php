@@ -24,7 +24,7 @@ if( Request::get_string( "logout" ) !== "" ) {
     <a href="/">Etusivu</a>
     <a href="/index.php?page=users">Käyttäjät</a>
     <a href="/index.php?page=orders">Tilaukset</a>
-    <a href="/index.php?logout=true">kirjaudu ulos</a>
+    <a href="/index.php?logout=true" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">kirjaudu ulos</a>
 </p>
 
 <?php

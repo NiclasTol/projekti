@@ -36,7 +36,7 @@ foreach (  $users as $user ) {
        <tr>
             <td>'. htmlspecialchars( $user->username ) . '</td>
          <td>
-            <a href="/index.php?page=users&delete=' . intval (  $user->id ) .  '">Poista</a>
+            <a href="/index.php?page=users&delete=' . intval( $user->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')">Poista</a>
              / <a href="/index.php?page=edit_user&id=' . intval (  $user->id ) .  '">Muokkaa</a>
          </td>
      </tr>

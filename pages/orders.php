@@ -28,7 +28,7 @@ foreach (  $orders as $order ) {
             <td>'. htmlspecialchars( $order->comment ) . '</td>
              <td>
                 <a href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a> /
-                <a href="/index.php?page=orders&delete=' . intval( $order->id ) . '">Poista</a> /
+                <a href="/index.php?page=orders&delete=' . intval( $order->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</a> /
                 <a href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
             </td>
             

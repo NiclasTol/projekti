@@ -1,19 +1,20 @@
-<?php 
+<?php
+$username = Request::post_string( "username" );
+$password = Request::post_string( "password" );
 
- 
-    if ( isset( $_POST["username"]) && isset( $_POST ["password"] ) ) {
-        $user_id = authenticate_user ( $_POST["username"], $_POST["password"], $db );
+if( $username !== "" && $password !== "" ) {
+    $user_id = authenticate_user( $username, $password, $db );
 
-        if( !$user_id) {
-            FlashMessages::add("Käyttäjätunnus tai salasana väärin" );       
-        } else {
-            FlashMessages::add( "Tervetuloa!" );
-            $_SESSION["user_id"] = $user_id;
+    if( ! $user_id ) {
+        FlashMessages::add( "Käyttäjätunnus tai salasana väärin" );
+    } else {
+        FlashMessages::add( "Tervetuloa!" );
+        $_SESSION["user_id"] = $user_id;
 
-              header ( "Location: /");
-            exit;
+        header( "Location: /" );
+        exit;
     }
-    }
+}
 ?>
 
 <!DOCTYPE html>
