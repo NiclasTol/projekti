@@ -19,13 +19,16 @@ $orders = get_orders( $db );
         <th>Yritys</th>
         <th>Kommentti</th>
         <th>Toiminnot</th>
+        <th>Loppusumma</th>
     </tr>
+    
     <?php
 foreach (  $orders as $order ) {
     echo '
        <tr>
             <td>'. htmlspecialchars( $order->company ) . '</td>
             <td>'. htmlspecialchars( $order->comment ) . '</td>
+            <td>' . number_format( get_order_total( $order->id, $db ), 2, ",", " " ) . ' €</td>
              <td>
                 <a href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a> /
                 <a href="/index.php?page=orders&delete=' . intval( $order->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</a> /

@@ -60,6 +60,18 @@ function get_order_rows( int $order_id, PDO $db ): array {
     return $order_rows;
 }
 
+function get_order_total( int $order_id, PDO $db ): float {
+    $stmt = $db->prepare( "SELECT SUM( quantity * unit_price ) AS total FROM order_rows WHERE order_id = :order_id" );
+
+    $stmt->execute( [
+        ":order_id" => $order_id,
+    ] );
+
+    $result = $stmt->fetch( PDO::FETCH_ASSOC );
+
+    return (float) ( $result["total"] ?? 0 );
+}
+
 
 
 /**
