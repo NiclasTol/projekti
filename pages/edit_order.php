@@ -16,9 +16,13 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
     $order_rows = [];
 
-    foreach( $_POST["description"] as $i => $description ) {
-        $quantity = floatval ($_POST["quantity"][$i] ?? 0);
-        $unit_price = floatval( $_POST["unit_price"][$i]  ?? 0);
+    $descriptions = Request::post_array( "description" );
+    $quantities = Request::post_array( "quantity" );
+    $unit_prices = Request::post_array( "unit_price" );
+
+    foreach( $descriptions as $i => $description ) {
+        $quantity = floatval( $quantities[$i] ?? 0 );
+        $unit_price = floatval( $unit_prices[$i] ?? 0 );
 
         if( $description === "" && $quantity == 0 && $unit_price == 0 ) {
             continue;

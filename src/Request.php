@@ -10,6 +10,26 @@ class Request {
         return $value;
     }
 
+        public static function get_string( string $name, string $default = "" ): string {
+        $value = $_GET[$name] ?? $default;
+
+        if( ! is_string( $value ) ) {
+            return $default;
+        }
+
+        return $value;
+    }
+
+    public static function post_array( string $name ): array {
+        $value = $_POST[$name] ?? [];
+
+        if( ! is_array( $value ) ) {
+            return [];
+        }
+
+        return $value;
+    }
+
 
     public static function get_int( string $param): int {
        return intval( $_GET[$param] ?? 0 );

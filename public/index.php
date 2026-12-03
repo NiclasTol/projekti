@@ -8,7 +8,7 @@ if( empty(  $_SESSION ["user_id"] ) ){
     require ( "../login.php");
     exit;
 }
-if( isset( $_GET["logout"] ) ) {
+if( Request::get_string( "logout" ) !== "" ) {
     unset( $_SESSION["user_id"] );
 
     header( "Location: /" );
@@ -30,7 +30,7 @@ if( isset( $_GET["logout"] ) ) {
 <?php
 FlashMessages::show();
 
-$page = $_GET["page"] ?? "home";
+$page = Request::get_string( "page", "home" );
 $page = preg_replace( "/[^a-z0-9_]/", "", $page );
 $page_file = __DIR__ . "/../pages/" . $page . ".php";
 

@@ -1,7 +1,8 @@
 <?php
 
-if (  isset( $_GET["delete"] ) ) {
-    $user_id = intval( $_GET["delete"] );
+$user_id = Request::get_int( "delete" );
+
+if( $user_id > 0 ) {
 
     if( $user_id === get_current_user_id()) {
         FlashMessages::add("Et voi poistaa itseäsi!");

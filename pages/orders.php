@@ -1,7 +1,9 @@
 <?php
 $orders = get_orders( $db );
-if ( isset( $_GET["delete"] ) ) {
-    delete_order( intval( $_GET["delete"] ), $db );
+$order_id = Request::get_int( "delete" );
+
+if( $order_id > 0 ) {
+    delete_order( $order_id, $db );
 
     header( "location: /index.php?page=orders" );
     exit;
