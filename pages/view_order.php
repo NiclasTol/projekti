@@ -15,6 +15,7 @@ Kommentti: <?php echo htmlspecialchars( $order->comment ); ?><br />
             <th>Nimike</th>
             <th>Määrä</th>
             <th>Hinta</th>
+            <th>Yhteensä</th>
         </tr>
         <?php
         foreach( $order_rows as $row ) {
@@ -22,6 +23,7 @@ Kommentti: <?php echo htmlspecialchars( $order->comment ); ?><br />
             <td>' . htmlspecialchars( $row->description ) . '</td>
             <td>' . $row->quantity  . '</td>
             <td>' . $row->unit_price  . '</td>
+            <td>' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . ' €</td>
         </tr>';
         }
         ?>
