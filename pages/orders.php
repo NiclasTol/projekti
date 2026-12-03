@@ -18,8 +18,9 @@ $orders = get_orders( $db );
     <tr>
         <th>Yritys</th>
         <th>Kommentti</th>
-        <th>Toiminnot</th>
         <th>Loppusumma</th>
+        <th>Toiminnot</th>
+        
     </tr>
     
     <?php
