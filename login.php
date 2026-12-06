@@ -1,19 +1,27 @@
 <?php
-$username = Request::post_string( "username" );
-$password = Request::post_string( "password" );
+$username = "";
 
-if( $username !== "" && $password !== "" ) {
+if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
+  $username = trim( Request::post_string( "username" ) );
+  $password = Request::post_string( "password" );
+
+  if( strlen( $username ) === 0 ) {
+    FlashMessages::add( "Käyttäjätunnus puuttuu" );
+  } elseif( strlen( $password ) === 0 ) {
+    FlashMessages::add( "salasana puuttuu" );
+  } else {
     $user_id = authenticate_user( $username, $password, $db );
 
     if( ! $user_id ) {
-        FlashMessages::add( "Käyttäjätunnus tai salasana väärin" );
+      FlashMessages::add( "KÄyttäjätunnus tai salasana väärin" );
     } else {
-        FlashMessages::add( "Tervetuloa!" );
-        $_SESSION["user_id"] = $user_id;
+      FlashMessages::add( "Kirjauduit sisään" );
+      $_SESSION["user_id"] = $user_id;
 
-        header( "Location: /" );
-        exit;
+      header( "Location: /" );
+      exit;
     }
+  }
 }
 ?>
 
@@ -74,10 +82,10 @@ button:hover {
 <h1>Kirjaudu sisään</h1>
 
 <label for="username">Käyttäjätunnus:</label>
-<input type="text" name="username" required>
+<input type="text" name="username" value="<?php echo htmlspecialchars( $username ); ?>">
 
 <label for="password">Salasana:</label>
-<input type="password" name="password" required>
+<input type="password" name="password">
 
 <button type="submit">Kirjaudu</button>
 
