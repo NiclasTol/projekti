@@ -34,4 +34,14 @@ class Request {
     public static function get_int( string $param): int {
        return intval( $_GET[$param] ?? 0 );
     }
+
+    public static function get_bool( string $name ): bool {
+        $value = $_GET[$name] ?? "";
+
+        if( ! is_string( $value ) ){
+            return false;
+        }
+
+        return filter_var( $value, FILTER_VALIDATE_BOOLEAN );
+    }
 }

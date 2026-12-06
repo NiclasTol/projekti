@@ -8,7 +8,7 @@ if( empty(  $_SESSION ["user_id"] ) ){
     require ( "../login.php");
     exit;
 }
-if( Request::get_string( "logout" ) !== "" ) {
+if( Request::get_bool( "logout" ) ) {
     unset( $_SESSION["user_id"] );
 
     header( "Location: /" );
