@@ -20,21 +20,23 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     } elseif ( strlen( $password ) > 0 && strlen( $password ) <8 ) {
         FlashMessages::add ( "salasana on liian lyhyt" );
     } else {
+        $password_hash = $user->password;
+
+        if( strlen( $password ) >0 ) {
+            $password_hash = password_hash( $password, PASSWORD_DEFAULT );
+        }
+
         $user = new User(
             username: $username,
-            password: $user->password,
+            password: $password_hash,
             id: $user->id,
         );
 
         update_user( $user, $db );
-        if( strlen( $password ) >0 ) {
-            update_user_password( $user->id, $password, $db );
-        }
-
-        FlashMessages::add( "Muutokset tallennettu" );
+        FlashMessages::add( "Muutkoset tallennettu" );
 
         header( "Location: /index.php?page=users" );
-    exit;
+        exit;
     }
 }
 ?>

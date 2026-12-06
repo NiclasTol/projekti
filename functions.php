@@ -229,20 +229,15 @@ function get_user( int $user_id, PDO $db ): ?User {
 }
 
 function update_user( User $user, PDO $db ): void {
-    $stmt = $db->prepare( "UPDATE users SET username = :username WHERE id = :id" );
+    $stmt = $db->prepare( "UPDATE users SET username = :username, password = :password WHERE id = :id" );
     $stmt->execute( [
         ":username" => $user->username,
+        ":password" => $user->password,
         ":id" => $user->id,
     ] );
 }
 
-function update_user_password( int $user_id, string $password, PDO $db ): void {
-    $stmt = $db->prepare( "UPDATE users SET password = :password WHERE id = :id" );
-    $stmt->execute( [
-        ":password" => password_hash( $password, PASSWORD_DEFAULT ),
-        ":id" => $user_id,
-    ] );
-}
+
 
 function get_order( int $order_id, PDO $db ): ?Order {
     $stmt = $db->prepare( "SELECT id, company, comment FROM orders WHERE id = :id LIMIT 1" );
