@@ -10,7 +10,7 @@ if( $user_id > 0 ) {
         FlashMessages::add("Käyttäjää ei löydy");
     } else {
         delete_user( $user_id, $db );
-        FlashMessages::add("Käyttäjä poistettu");
+        FlashMessages::add("Käyttäjä poistettu", "success");
 
         header( "Location: /index.php?page=users" );
     exit;
@@ -24,8 +24,8 @@ $users = get_users( $db );
 
 <?php FlashMessages::show(); ?>
 
-<p><a href="/index.php?page=add_user">Lisää uusi käyttäjä</a></p>
-<table border="1" cellpadding="5">
+<p><a class="button" href="/index.php?page=add_user">Lisää uusi käyttäjä</a></p>
+<table class="table">
     <tr>
         <th>Nimi</th>
         <th>Toiminnot</th>
@@ -35,9 +35,9 @@ foreach (  $users as $user ) {
     echo '
        <tr>
             <td>'. htmlspecialchars( $user->username ) . '</td>
-         <td>
-            <a href="/index.php?page=users&delete=' . intval( $user->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')">Poista</a>
-             / <a href="/index.php?page=edit_user&id=' . intval (  $user->id ) .  '">Muokkaa</a>
+                  <td>
+            <a class="action action-delete" href="/index.php?page=users&delete=' . intval( $user->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')" title="Poista">✖</a>
+            <a class="action" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '" title="Muokkaa">✏</a>
          </td>
      </tr>
      ';

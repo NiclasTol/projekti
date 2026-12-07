@@ -44,7 +44,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         add_order( $order, $order_rows, $db );
-        FlashMessages::add( "Tilaus lisätty" );
+        FlashMessages::add( "Tilaus lisätty", "success" );
   
         header( "Location: /index.php?page=orders" );
         exit;
@@ -60,7 +60,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     Yritys: <input type="text" name="company" value="<?php echo htmlspecialchars( $company ); ?>" /><br />
     Kommentti: <input type="text" name="comment" value="<?php echo htmlspecialchars( $comment ); ?>" /><br />
 
-    <table border ="1" cellpadding="5">
+    <table class="table">
         <tr>
             <th>Nimike</th>
             <th>Määrä</th>

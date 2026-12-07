@@ -17,28 +17,43 @@ if( Request::get_bool( "logout" ) ) {
 
 
 ?>
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tilausjärjestelmä</title>
+    <link rel="stylesheet" href="/assets/css/style.css" type="text/css" />
+</head>
+<body>
 
-<h2>Tilausjärjestelmä!</h2>
+<div class="wrapper">
+    <h1 id="logo">Tilausjärjestelmä!</h1>
 
-<p>
-    <a href="/">Etusivu</a>
-    <a href="/index.php?page=users">Käyttäjät</a>
-    <a href="/index.php?page=orders">Tilaukset</a>
-    <a href="/index.php?logout=true" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">kirjaudu ulos</a>
-</p>
+    <ul id="menu">
+        <li><a href="/">Etusivu</a></li>
+        <li><a href="/index.php?page=users">Käyttäjät</a></li>
+        <li><a href="/index.php?page=orders">Tilaukset</a></li>
+        <li><a href="/index.php?logout=true" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">kirjaudu ulos</a></li>
+    </ul>
 
-<?php
-FlashMessages::show();
+    <div class="content">
+        <?php
+        FlashMessages::show();
 
-$page = Request::get_string( "page", "home" );
-$page = preg_replace( "/[^a-z0-9_]/", "", $page );
-$page_file = __DIR__ . "/../pages/" . $page . ".php";
-
-
-if( ! file_exists( $page_file ) ) {
-    echo "sivua ei löydy!";
-} else {
-    require_once( $page_file );
-}
+        $page = Request::get_string( "page", "home" );
+        $page = preg_replace( "/[^a-z0-9_]/", "", $page );
+        $page_file = __DIR__ . "/../pages/" . $page . ".php";
 
 
+        if( ! file_exists( $page_file ) ) {
+            echo "sivua ei löydy!";
+        } else {
+            require_once( $page_file );
+        }
+
+        ?>
+    </div>
+</div>
+</body>
+</html>

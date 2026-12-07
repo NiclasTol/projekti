@@ -45,7 +45,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         FlashMessages::add( "Kommentti puuttuu" );
     } else {
         update_order( $order, $order_rows, $db );
-        FlashMessages::add( "Tilaus tallennettu" );
+        FlashMessages::add( "Tilaus tallennettu", "success" );
   
         header( "Location: /index.php?page=orders" );
         exit;
@@ -61,7 +61,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     Kommentti: <input type="text" name="comment" value="<?php echo htmlspecialchars( $order->comment ); ?>" /><br />
   
 
-    <table border ="1" cellpadding="5">
+    <table class="table">
         <tr>
             <th>Nimike</th>
             <th>Määrä</th>

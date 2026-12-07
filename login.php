@@ -15,7 +15,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     if( ! $user_id ) {
       FlashMessages::add( "KÄyttäjätunnus tai salasana väärin" );
     } else {
-      FlashMessages::add( "Kirjauduit sisään" );
+      FlashMessages::add( "Kirjauduit sisään", "success" );
       $_SESSION["user_id"] = $user_id;
 
       header( "Location: /" );
@@ -89,11 +89,9 @@ button:hover {
 
 <button type="submit">Kirjaudu</button>
 
-<p id="viesti">
-        <?php FlashMessages::show();  ?>
-    
-       
-</p>
+<div id="viesti">
+    <?php FlashMessages::show(); ?>
+</div>
 </form>
 
 </body>

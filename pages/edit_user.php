@@ -33,7 +33,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         update_user( $user, $db );
-        FlashMessages::add( "Muutkoset tallennettu" );
+        FlashMessages::add( "Muutkoset tallennettu", "success" );
 
         header( "Location: /index.php?page=users" );
         exit;
