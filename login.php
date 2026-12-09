@@ -6,16 +6,15 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
   $password = Request::post_string( "password" );
 
   if( strlen( $username ) === 0 ) {
-    FlashMessages::add( "Käyttäjätunnus puuttuu" );
+    FlashMessages::error( "Käyttäjätunnus puuttuu" );
   } elseif( strlen( $password ) === 0 ) {
-    FlashMessages::add( "salasana puuttuu" );
+    FlashMessages::error( "Salasana puuttuu" );
   } else {
     $user_id = authenticate_user( $username, $password, $db );
 
     if( ! $user_id ) {
-      FlashMessages::add( "KÄyttäjätunnus tai salasana väärin" );
+      FlashMessages::error( "Käyttäjätunnus tai salasana väärin" );
     } else {
-      FlashMessages::add( "Kirjauduit sisään", "success" );
       $_SESSION["user_id"] = $user_id;
 
       header( "Location: /" );

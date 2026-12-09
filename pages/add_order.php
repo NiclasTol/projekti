@@ -32,11 +32,11 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     }
 
     if( count( $order_rows) === 0 ) {
-        FlashMessages::add( "Lisää vähintään yksi rivi" );
+        FlashMessages::error( "Lisää vähintään yksi rivi" );
     }elseif( strlen( $company ) === 0 ) {
-        FlashMessages::add( "Yritys puuttuu" );
+        FlashMessages::error( "Yritys puuttuu" );
     } elseif( strlen( $comment ) === 0 ) {
-        FlashMessages::add( "Kommentti puuttuu" );
+        FlashMessages::error( "Kommentti puuttuu" );
     } else {
         $order = new Order(
             company: $company,
@@ -44,7 +44,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         add_order( $order, $order_rows, $db );
-        FlashMessages::add( "Tilaus lisätty", "success" );
+        FlashMessages::success( "Tilaus lisätty" );
   
         header( "Location: /index.php?page=orders" );
         exit;

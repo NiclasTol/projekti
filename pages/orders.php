@@ -3,7 +3,7 @@ $order_id = Request::get_int( "delete" );
 
 if( $order_id > 0 ) {
     delete_order( $order_id, $db );
-    FlashMessages::add( "Tilaus poistettu", "success" );
+    FlashMessages::success( "Tilaus poistettu");
 
     header( "location: /index.php?page=orders" );
     exit;

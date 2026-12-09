@@ -38,14 +38,14 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     }
 
     if( count( $order_rows) === 0 ) {
-        FlashMessages::add( "Lisää vähintään yksi rivi" );
+        FlashMessages::error( "Lisää vähintään yksi rivi" );
     }elseif( strlen( $order->company ) === 0 ) {
-        FlashMessages::add( "Yritys puuttuu" );
+        FlashMessages::error( "Yritys puuttuu" );
     } elseif( strlen( $order->comment ) === 0 ) {
-        FlashMessages::add( "Kommentti puuttuu" );
+        FlashMessages::error( "Kommentti puuttuu" );
     } else {
         update_order( $order, $order_rows, $db );
-        FlashMessages::add( "Tilaus tallennettu", "success" );
+        FlashMessages::success( "Tilaus tallennettu" );
   
         header( "Location: /index.php?page=orders" );
         exit;

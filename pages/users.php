@@ -5,12 +5,12 @@ $user_id = Request::get_int( "delete" );
 if( $user_id > 0 ) {
 
     if( $user_id === get_current_user_id()) {
-        FlashMessages::add("Et voi poistaa itseäsi!");
+        FlashMessages::error("Et voi poistaa itseäsi!");
     }  elseif( ! user_id_exists( $user_id, $db ) ) {
-        FlashMessages::add("Käyttäjää ei löydy");
+        FlashMessages::error("Käyttäjää ei löydy");
     } else {
         delete_user( $user_id, $db );
-        FlashMessages::add("Käyttäjä poistettu", "success");
+        FlashMessages::success("Käyttäjä poistettu");
 
         header( "Location: /index.php?page=users" );
     exit;

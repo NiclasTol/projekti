@@ -2,7 +2,7 @@
 $user = get_user( Request::get_int( "id" ), $db );
 
 if( ! $user ) {
-    FlashMessages::add( "Käyttäjää ei löydy" );
+    FlashMessages::error( "Käyttäjää ei löydy" );
 
     header( "Location: /index.php?page=users" );
     exit;
@@ -14,11 +14,11 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
 
     if( strlen( $username ) < 4 ) {
-        FlashMessages::add( "Käyttäjänimi on liian lyhyt" ) ;
+        FlashMessages::error( "Käyttäjänimi on liian lyhyt" ) ;
     } elseif( $username !== $user->username && username_exists( $username, $db ) ) {
-        FlashMessages::add( "Käyttäjänimi on jo käytössä" );
+        FlashMessages::error( "Käyttäjänimi on jo käytössä" );
     } elseif ( strlen( $password ) > 0 && strlen( $password ) <8 ) {
-        FlashMessages::add ( "salasana on liian lyhyt" );
+        FlashMessages::error ( "salasana on liian lyhyt" );
     } else {
         $password_hash = $user->password;
 
@@ -33,7 +33,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         update_user( $user, $db );
-        FlashMessages::add( "Muutkoset tallennettu", "success" );
+        FlashMessages::success( "Muutkoset tallennettu" );
 
         header( "Location: /index.php?page=users" );
         exit;
