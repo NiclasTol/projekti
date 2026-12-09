@@ -128,3 +128,9 @@ body {
     background-color: rgb(225, 245, 225);
     border: 1px solid rgb(120, 190, 130);
 }
+
+form label {
+    display: inline-block;
+    width: 90px;
+    text-align: right;
+}

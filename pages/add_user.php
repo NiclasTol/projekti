@@ -29,8 +29,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
  ?>
 <form method='post'>
     
-    Käyttäjänimi: <input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" /><br />
-    Salasana: <input type="password" name="password" /><br />
+    <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" /><br />
+    <label>Salasana:</label> <input type="password" name="password" /><br />
     <button> Lisää käyttäjä </button>
 
 </form>

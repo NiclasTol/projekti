@@ -14,8 +14,16 @@ $order_rows = get_order_rows( $order_id, $db );
 ?>
 <h3>Tilauksen tiedot</h3>
 
-Yritys: <?php echo htmlspecialchars( $order->company ); ?><br />
-Kommentti: <?php echo htmlspecialchars( $order->comment ); ?><br />
+<table>
+    <tr>
+        <td>Yritys</td>
+        <td><?php echo htmlspecialchars( $order->company ); ?></td>
+    </tr>
+    <tr>
+        <td>Kommentti</td>
+        <td><?php echo htmlspecialchars( $order->comment ); ?></td>
+    </tr>
+</table>
 
   <table class="table">
         <tr>

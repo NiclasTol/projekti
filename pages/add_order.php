@@ -57,8 +57,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <?php FlashMessages::show(); ?>
 
 <form method='post'>
-    Yritys: <input type="text" name="company" value="<?php echo htmlspecialchars( $company ); ?>" /><br />
-    Kommentti: <input type="text" name="comment" value="<?php echo htmlspecialchars( $comment ); ?>" /><br />
+    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $company ); ?>" /><br />
+    <label>Kommentti:</label> <input type="text" name="comment" value="<?php echo htmlspecialchars( $comment ); ?>" /><br />
 
     <table class="table">
         <tr>

@@ -57,8 +57,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <h3>Muokkaa tilausta</h3>
 <?php FlashMessages::show() ?>
 <form method="post">
-    Yritys: <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" /><br />
-    Kommentti: <input type="text" name="comment" value="<?php echo htmlspecialchars( $order->comment ); ?>" /><br />
+    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" /><br />
+    <label>Kommentti:</label> <input type="text" name="comment" value="<?php echo htmlspecialchars( $order->comment ); ?>" /><br />
   
 
     <table class="table">

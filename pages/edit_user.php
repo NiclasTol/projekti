@@ -44,7 +44,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <h3>Muokkaa käyttäjää</h3>
 <?php FlashMessages::show(); ?>
 <form method="post">
-    Käyttäjänimi: <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
-    Uusi salasana: <input type="password" name="password" /><br />
+    <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
+    <label> salasana:</label> <input type="password" name="password" /><br />
     <button>Tallenna muutokset</button>
 </form>
