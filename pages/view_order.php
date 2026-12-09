@@ -2,6 +2,13 @@
 $order_id = Request::get_int( "id" );
 
 $order = get_order( $order_id, $db );
+
+if( ! $order ) {
+    FlashMessages:: error( "Tilausta ei löydy" );
+
+    header ( "Location: /index.php?page=orders" );
+    exit;
+}
 $order_rows = get_order_rows( $order_id, $db );
 
 ?>
