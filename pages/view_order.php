@@ -28,8 +28,8 @@ Kommentti: <?php echo htmlspecialchars( $order->comment ); ?><br />
         foreach( $order_rows as $row ) {
             echo '<tr class="order-row">
             <td>' . htmlspecialchars( $row->description ) . '</td>
-            <td class="number">' . $row->quantity  . '</td>
-            <td class="number">' . $row->unit_price  . '</td>
+            <td class="number">' . number_format( $row->quantity, 2, ",", " " ) . '</td>
+            <td class="number">' . number_format( $row->unit_price, 2, ",", " " ) . ' €</td>
             <td class="number">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . ' €</td>
         </tr>';
         }

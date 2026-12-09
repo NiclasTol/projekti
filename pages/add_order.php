@@ -72,8 +72,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             echo '
             <tr class="order-row">
             <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
-            <td><input type="text" name="quantity[]" size="5" value="' . $row->quantity . '" /></td>
-            <td><input type="text" name="unit_price[]" size="5" value="' . $row->unit_price . '" /></td>
+            <td><input type="text" name="quantity[]" size="5" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
+            <td><input type="text" name="unit_price[]" size="5" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
             <td><a href="#" class="delete-row">Poista</a></td>
             </tr>
             ';
