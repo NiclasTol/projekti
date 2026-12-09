@@ -12,17 +12,16 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $username = trim( Request::post_string( "username" ) );
     $password = trim( Request::post_string( "password" ) );
 
-
     if( strlen( $username ) < 4 ) {
-        FlashMessages::error( "Käyttäjänimi on liian lyhyt" ) ;
+        FlashMessages::error( "Käyttäjänimi on liian lyhyt" );
     } elseif( $username !== $user->username && username_exists( $username, $db ) ) {
         FlashMessages::error( "Käyttäjänimi on jo käytössä" );
-    } elseif ( strlen( $password ) > 0 && strlen( $password ) <8 ) {
-        FlashMessages::error ( "Salasana on liian lyhyt" );
+    } elseif( strlen( $password ) > 0 && strlen( $password ) < 8 ) {
+        FlashMessages::error( "Salasana on liian lyhyt" );
     } else {
         $password_hash = $user->password;
 
-        if( strlen( $password ) >0 ) {
+        if( strlen( $password ) > 0 ) {
             $password_hash = password_hash( $password, PASSWORD_DEFAULT );
         }
 
@@ -43,8 +42,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
 <h3>Muokkaa käyttäjää</h3>
 <?php FlashMessages::show(); ?>
-<form method="post">
+<form method='post'>
     <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
-    <label> salasana:</label> <input type="password" name="password" /><br />
+    <label>Salasana:</label> <input type="password" name="password" /><br />
     <button>Tallenna muutokset</button>
 </form>

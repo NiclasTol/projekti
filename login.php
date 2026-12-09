@@ -2,25 +2,25 @@
 $username = "";
 
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
-  $username = trim( Request::post_string( "username" ) );
-  $password = Request::post_string( "password" );
+    $username = trim( Request::post_string( "username" ) );
+    $password = Request::post_string( "password" );
 
-  if( strlen( $username ) === 0 ) {
-    FlashMessages::error( "Käyttäjätunnus puuttuu" );
-  } elseif( strlen( $password ) === 0 ) {
-    FlashMessages::error( "Salasana puuttuu" );
-  } else {
-    $user_id = authenticate_user( $username, $password, $db );
-
-    if( ! $user_id ) {
-      FlashMessages::error( "Käyttäjätunnus tai salasana väärin" );
+    if( strlen( $username ) === 0 ) {
+        FlashMessages::error( "Käyttäjätunnus puuttuu" );
+    } elseif( strlen( $password ) === 0 ) {
+        FlashMessages::error( "Salasana puuttuu" );
     } else {
-      $_SESSION["user_id"] = $user_id;
+        $user_id = authenticate_user( $username, $password, $db );
 
-      header( "Location: /" );
-      exit;
+        if( ! $user_id ) {
+            FlashMessages::error( "Käyttäjätunnus tai salasana väärin" );
+        } else {
+            $_SESSION["user_id"] = $user_id;
+
+            header( "Location: /" );
+            exit;
+        }
     }
-  }
 }
 ?>
 
@@ -32,46 +32,46 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <title>Kirjautuminen</title>
 <style>
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
 }
 form {
-  width: 300px;
-  margin: 80px auto;
-  padding: 20px;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+    width: 300px;
+    margin: 80px auto;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
 }
 h1 {
-  text-align: center;
+    text-align: center;
 }
 label {
-  display: block;
-  margin-top: 10px;
+    display: block;
+    margin-top: 10px;
 }
 input[type="text"], input[type="password"] {
-  width: 100%;
-  padding: 8px;
-  margin-top: 5px;
-  box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
 }
 button {
-  width: 100%;
-  margin-top: 20px;
-  padding: 10px;
-  background-color: #2c7be5;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
 }
 button:hover {
-  background-color: #1a5fc0;
+    background-color: #1a5fc0;
 }
 #viesti {
-  margin-top: 15px;
-  text-align: center;
+    margin-top: 15px;
+    text-align: center;
 }
 </style>
 </head>

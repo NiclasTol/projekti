@@ -3,7 +3,6 @@ $company = "";
 $comment = "";
 $order_rows = [];
 
-
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $company = trim( Request::post_string( "company" ) );
     $comment = trim( Request::post_string( "comment" ) );
@@ -18,7 +17,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         $quantity = floatval( str_replace( ",", ".", $quantities[$i] ?? "" ) );
         $unit_price = floatval( str_replace( ",", ".", $unit_prices[$i] ?? "" ) );
 
-          if( $description === "" && $quantity == 0 && $unit_price == 0 ) {
+        if( $description === "" && $quantity == 0 && $unit_price == 0 ) {
             continue;
         }
 
@@ -31,9 +30,9 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         $order_rows[] = $order_row;
     }
 
-    if( count( $order_rows) === 0 ) {
+    if( count( $order_rows ) === 0 ) {
         FlashMessages::error( "Lisää vähintään yksi rivi" );
-    }elseif( strlen( $company ) === 0 ) {
+    } elseif( strlen( $company ) === 0 ) {
         FlashMessages::error( "Yritys puuttuu" );
     } elseif( strlen( $comment ) === 0 ) {
         FlashMessages::error( "Kommentti puuttuu" );
@@ -45,11 +44,10 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
         add_order( $order, $order_rows, $db );
         FlashMessages::success( "Tilaus lisätty" );
-  
+
         header( "Location: /index.php?page=orders" );
         exit;
     }
-
 }
 ?>
 
@@ -70,12 +68,12 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         <?php
         foreach( $order_rows as $row ) {
             echo '
-            <tr class="order-row">
-            <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
-            <td><input type="text" name="quantity[]" size="5" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
-            <td><input type="text" name="unit_price[]" size="5" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
-            <td><a href="#" class="delete-row">Poista</a></td>
-            </tr>
+                <tr class="order-row">
+                    <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
+                    <td><input type="text" name="quantity[]" size="5" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
+                    <td><input type="text" name="unit_price[]" size="5" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
+                    <td><a href="#" class="delete-row">Poista</a></td>
+                </tr>
             ';
         }
         ?>
@@ -89,8 +87,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             <td colspan="4"><button id="add-row">Lisää rivi</button></td>
         </tr>
     </table>
-
-    <button> Lisää tilaus </button>
+    <button>Lisää tilaus</button>
 </form>
 
 <script src="/assets/js/orders.js"></script>

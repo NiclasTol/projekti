@@ -3,9 +3,9 @@ $order_id = Request::get_int( "delete" );
 
 if( $order_id > 0 ) {
     delete_order( $order_id, $db );
-    FlashMessages::success( "Tilaus poistettu");
+    FlashMessages::success( "Tilaus poistettu" );
 
-    header( "location: /index.php?page=orders" );
+    header( "Location: /index.php?page=orders" );
     exit;
 }
 
@@ -20,25 +20,21 @@ $orders = get_orders( $db );
         <th>Kommentti</th>
         <th class="number">Loppusumma</th>
         <th>Toiminnot</th>
-        
     </tr>
-    
-    <?php
-foreach (  $orders as $order ) {
+<?php
+foreach( $orders as $order ) {
     echo '
-       <tr>
-            <td>'. htmlspecialchars( $order->company ) . '</td>
-            <td>'. htmlspecialchars( $order->comment ) . '</td>
+        <tr>
+            <td>' . htmlspecialchars( $order->company ) . '</td>
+            <td>' . htmlspecialchars( $order->comment ) . '</td>
             <td class="number">' . number_format( get_order_total( $order->id, $db ), 2, ",", " " ) . ' €</td>
             <td>
                 <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '" title="Näytä"><img src="/assets/images/view.png" alt="Näytä" /></a>
                 <a class="action action-delete" href="/index.php?page=orders&delete=' . intval( $order->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')" title="Poista"><img src="/assets/images/delete.png" alt="Poista" /></a>
                 <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '" title="Muokkaa"><img src="/assets/images/edit.png" alt="Muokkaa" /></a>
             </td>
-            
-       </tr>
-     ';
+        </tr>
+    ';
 }
 ?>
-
 </table>

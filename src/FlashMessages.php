@@ -16,20 +16,17 @@ class FlashMessages {
         $_SESSION["error"][] = $message;
     }
 
-
     public static function show(): void {
-        foreach( ["error", "success"] as $type ) {  
+        foreach( ["error", "success"] as $type ) {
             if( ! isset( $_SESSION[$type] ) || ! is_array( $_SESSION[$type] ) ) {
                 $_SESSION[$type] = [];
             }
 
             foreach( $_SESSION[$type] as $message ) {
-
                 echo '<p class="flash-message flash-' . $type . '">' . htmlspecialchars( $message ) . '</p>';
             }
 
             $_SESSION[$type] = [];
-            
-        } 
+        }
     }
 }

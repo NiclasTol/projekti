@@ -1,6 +1,6 @@
 <?php
 class Request {
-    public static function post_string( string $param): string {
+    public static function post_string( string $param ): string {
         $value = $_POST[$param] ?? "";
 
         if( ! is_string( $value ) ) {
@@ -10,7 +10,7 @@ class Request {
         return $value;
     }
 
-        public static function get_string( string $name, string $default = "" ): string {
+    public static function get_string( string $name, string $default = "" ): string {
         $value = $_GET[$name] ?? $default;
 
         if( ! is_string( $value ) ) {
@@ -30,15 +30,14 @@ class Request {
         return $value;
     }
 
-
-    public static function get_int( string $param): int {
-       return intval( $_GET[$param] ?? 0 );
+    public static function get_int( string $param ): int {
+        return intval( $_GET[$param] ?? 0 );
     }
 
     public static function get_bool( string $name ): bool {
         $value = $_GET[$name] ?? "";
 
-        if( ! is_string( $value ) ){
+        if( ! is_string( $value ) ) {
             return false;
         }
 

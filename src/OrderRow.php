@@ -1,5 +1,4 @@
 <?php
-
 class OrderRow {
     public function __construct(
         public string $description,

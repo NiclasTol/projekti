@@ -2,26 +2,24 @@
 $settings = require( "settings.php" );
 
 $db = new PDO(
-    dsn: "mysql:dbname=" . $settings ["dbname"],
-    username: $settings ["username"], 
-    password: $settings ["password"], 
+    dsn: "mysql:dbname=" . $settings["dbname"],
+    username: $settings["username"],
+    password: $settings["password"],
 );
 
 function delete_user( int $user_id, PDO $db ): void {
     $stmt = $db->prepare( "DELETE FROM users WHERE id = :id" );
-    
+
     $stmt->execute( [
         ":id" => $user_id,
     ] );
 }
 
-
-
 function get_orders( $db ) {
     $rows = $db->query( "SELECT * FROM orders" )->fetchAll();
 
     $orders = [];
-    foreach ( $rows as $row ) {
+    foreach( $rows as $row ) {
         $orders[] = new Order(
             company: $row["company"],
             comment: $row["comment"],
@@ -46,7 +44,7 @@ function get_order_rows( int $order_id, PDO $db ): array {
     $order_rows = [];
 
     foreach( $results as $result ) {
-        $order_row = new OrderRow (
+        $order_row = new OrderRow(
             description: $result["description"],
             quantity: $result["quantity"],
             unit_price: $result["unit_price"],
@@ -72,8 +70,6 @@ function get_order_total( int $order_id, PDO $db ): float {
     return (float) ( $result["total"] ?? 0 );
 }
 
-
-
 /**
  * @param array<OrderRow> $order_rows
  */
@@ -81,10 +77,10 @@ function add_order( Order $order, array $order_rows, PDO $db ) {
     $stmt = $db->prepare(
         "INSERT INTO orders (company, comment) VALUES (:company, :comment)"
     );
-    $stmt->execute([
+    $stmt->execute( [
         ":company" => $order->company,
         ":comment" => $order->comment,
-    ]);
+    ] );
 
     $id = (int) $db->lastInsertId();
 
@@ -95,32 +91,30 @@ function add_order( Order $order, array $order_rows, PDO $db ) {
                 description,
                 quantity,
                 unit_price
-        ) VALUES (
+            ) VALUES (
                 :order_id,
                 :description,
                 :quantity,
                 :unit_price
-        )"
-    );
-        $stmt->execute([
-        ":order_id" => $id,
-        ":description" => $row->description,
-        ":quantity" => $row->quantity,
-        ":unit_price" => $row->unit_price,
-    ]);
+            )"
+        );
+        $stmt->execute( [
+            ":order_id" => $id,
+            ":description" => $row->description,
+            ":quantity" => $row->quantity,
+            ":unit_price" => $row->unit_price,
+        ] );
     }
 }
-
-
 
 function user_id_exists( string $user_id, PDO $db ): bool {
     $stmt = $db->prepare( "SELECT id FROM users WHERE id = :id LIMIT 1" );
 
     $stmt->execute( [
-        ":id" => $user_id, 
+        ":id" => $user_id,
     ] );
 
-    $user = $stmt->fetch( PDO::FETCH_ASSOC);
+    $user = $stmt->fetch( PDO::FETCH_ASSOC );
 
     if( ! $user ) {
         return false;
@@ -134,13 +128,13 @@ function get_current_user_id(): ?int {
 }
 
 function username_exists( string $username, PDO $db ): bool {
-    $stmt = $db->prepare( "SELECT id  FROM users WHERE username = :username LIMIT 1" );
+    $stmt = $db->prepare( "SELECT id FROM users WHERE username = :username LIMIT 1" );
 
-    $stmt ->execute( [
-        ":username" => $username 
+    $stmt->execute( [
+        ":username" => $username
     ] );
 
-    $user = $stmt ->fetch ( PDO::FETCH_ASSOC);
+    $user = $stmt->fetch( PDO::FETCH_ASSOC );
     if( ! $user ) {
         return false;
     } else {
@@ -148,18 +142,14 @@ function username_exists( string $username, PDO $db ): bool {
     }
 }
 
-
-
-function add_user ( User $user, PDO $db ): int {
+function add_user( User $user, PDO $db ): int {
     $stmt = $db->prepare( "
     INSERT INTO users (
-    username, 
+    username,
     password
     ) VALUES (
-     :username, 
+     :username,
      :password
-    
-     
      )
 " );
     $stmt->execute( [
@@ -181,7 +171,7 @@ function get_users( PDO $db ): array {
     $users = [];
 
     foreach( $results as $result ) {
-        $user = new User (
+        $user = new User(
             username: $result["username"],
             password: $result["password"],
             id: $result["id"],
@@ -193,23 +183,22 @@ function get_users( PDO $db ): array {
     return $users;
 }
 
-
 function authenticate_user( string $username, string $password, PDO $db ): ?int {
-     $stmt = $db->prepare( "SELECT id, password FROM users WHERE username = :username LIMIT 1" );
+    $stmt = $db->prepare( "SELECT id, password FROM users WHERE username = :username LIMIT 1" );
 
-$stmt ->execute( [
-    ":username" => $username 
-] );
+    $stmt->execute( [
+        ":username" => $username
+    ] );
 
-    $user = $stmt ->fetch ( PDO::FETCH_ASSOC);
-    if( ! $user) {
+    $user = $stmt->fetch( PDO::FETCH_ASSOC );
+    if( ! $user ) {
         return null;
     }
-   if( ! password_verify( $password, $user ["password"] ) ) {
-    return null;
-   }
-   
-   return $user ["id"];
+    if( ! password_verify( $password, $user["password"] ) ) {
+        return null;
+    }
+
+    return $user["id"];
 }
 
 function get_user( int $user_id, PDO $db ): ?User {
@@ -221,7 +210,7 @@ function get_user( int $user_id, PDO $db ): ?User {
         return null;
     }
 
-    return new User (
+    return new User(
         username: $result["username"],
         password: $result["password"],
         id: $result["id"],
@@ -237,8 +226,6 @@ function update_user( User $user, PDO $db ): void {
     ] );
 }
 
-
-
 function get_order( int $order_id, PDO $db ): ?Order {
     $stmt = $db->prepare( "SELECT id, company, comment FROM orders WHERE id = :id LIMIT 1" );
     $stmt->execute( [ ":id" => $order_id ] );
@@ -248,16 +235,16 @@ function get_order( int $order_id, PDO $db ): ?Order {
         return null;
     }
 
-    return new Order (
+    return new Order(
         company: $result["company"],
         comment: $result["comment"],
         id: $result["id"],
     );
 }
+
 /**
  * @param array<OrderRow> $order_rows
  */
-
 function update_order( Order $order, array $order_rows, PDO $db ): void {
     $stmt = $db->prepare( "UPDATE orders SET company = :company, comment = :comment WHERE id = :id" );
     $stmt->execute( [
@@ -267,37 +254,34 @@ function update_order( Order $order, array $order_rows, PDO $db ): void {
     ] );
 
     $stmt = $db->prepare( "DELETE FROM order_rows WHERE order_id = :id" );
-    $stmt->execute(  [
+    $stmt->execute( [
         ":id" => $order->id,
     ] );
 
-    
     foreach( $order_rows as $row ) {
         $stmt = $db->prepare(
             "INSERT INTO order_rows (
-            order_id,
-            description,
-            quantity,
-            unit_price
-        ) VALUES (
-            :order_id,
-            :description,
-            :quantity,
-            :unit_price
-        )"
-    );
-        $stmt->execute([
-        ":order_id" => $order->id,
-        ":description" => $row->description,
-        ":quantity" => $row->quantity,
-        ":unit_price" => $row->unit_price,
-    ]);
+                order_id,
+                description,
+                quantity,
+                unit_price
+            ) VALUES (
+                :order_id,
+                :description,
+                :quantity,
+                :unit_price
+            )"
+        );
+        $stmt->execute( [
+            ":order_id" => $order->id,
+            ":description" => $row->description,
+            ":quantity" => $row->quantity,
+            ":unit_price" => $row->unit_price,
+        ] );
     }
 }
-
 
 function delete_order( int $order_id, PDO $db ): void {
     $stmt = $db->prepare( "DELETE FROM orders WHERE id = :id" );
     $stmt->execute( [ ":id" => $order_id ] );
 }
-
