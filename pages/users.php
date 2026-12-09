@@ -36,8 +36,8 @@ foreach (  $users as $user ) {
        <tr>
             <td>'. htmlspecialchars( $user->username ) . '</td>
                   <td>
-            <a class="action action-delete" href="/index.php?page=users&delete=' . intval( $user->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')" title="Poista">✖</a>
-            <a class="action" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '" title="Muokkaa">✏</a>
+            <a class="action action-delete" href="/index.php?page=users&delete=' . intval( $user->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')" title="Poista"><img src="/assets/images/delete.png" alt="Poista" /></a>
+            <a class="action" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '" title="Muokkaa"><img src="/assets/images/edit.png" alt="Muokkaa" /></a>
          </td>
      </tr>
      ';

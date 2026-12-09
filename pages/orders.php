@@ -31,9 +31,9 @@ foreach (  $orders as $order ) {
             <td>'. htmlspecialchars( $order->comment ) . '</td>
             <td class="number">' . number_format( get_order_total( $order->id, $db ), 2, ",", " " ) . ' €</td>
             <td>
-                <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '" title="Näytä">👁</a>
-                <a class="action action-delete" href="/index.php?page=orders&delete=' . intval( $order->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')" title="Poista">✖</a>
-                <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '" title="Muokkaa">✏</a>
+                <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '" title="Näytä"><img src="/assets/images/view.png" alt="Näytä" /></a>
+                <a class="action action-delete" href="/index.php?page=orders&delete=' . intval( $order->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')" title="Poista"><img src="/assets/images/delete.png" alt="Poista" /></a>
+                <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '" title="Muokkaa"><img src="/assets/images/edit.png" alt="Muokkaa" /></a>
             </td>
             
        </tr>
