@@ -6,7 +6,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     if( strlen( $username ) < 4 ) {
         FlashMessages::error("Käyttäjänimi on liian lyhyt");
     } elseif( strlen( $password ) < 8 ) {
-        FlashMessages::error("salasana on liian lyhyt");
+        FlashMessages::error("Salasana on liian lyhyt");
     } elseif( username_exists( $username, $db ) ) {
         FlashMessages::error("Käyttäjänimi on jo käytössä");
     } else {

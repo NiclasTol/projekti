@@ -34,7 +34,7 @@ if( Request::get_bool( "logout" ) ) {
         <li><a href="/">Etusivu</a></li>
         <li><a href="/index.php?page=users">Käyttäjät</a></li>
         <li><a href="/index.php?page=orders">Tilaukset</a></li>
-        <li><a href="/index.php?logout=true" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">kirjaudu ulos</a></li>
+        <li><a href="/index.php?logout=true" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">Kirjaudu ulos</a></li>
     </ul>
 
     <div class="content">
@@ -47,7 +47,7 @@ if( Request::get_bool( "logout" ) ) {
 
 
         if( ! file_exists( $page_file ) ) {
-            echo "sivua ei löydy!";
+            echo "Sivua ei löydy!";
         } else {
             require_once( $page_file );
         }

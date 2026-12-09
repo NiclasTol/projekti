@@ -18,7 +18,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     } elseif( $username !== $user->username && username_exists( $username, $db ) ) {
         FlashMessages::error( "Käyttäjänimi on jo käytössä" );
     } elseif ( strlen( $password ) > 0 && strlen( $password ) <8 ) {
-        FlashMessages::error ( "salasana on liian lyhyt" );
+        FlashMessages::error ( "Salasana on liian lyhyt" );
     } else {
         $password_hash = $user->password;
 
@@ -33,7 +33,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         );
 
         update_user( $user, $db );
-        FlashMessages::success( "Muutkoset tallennettu" );
+        FlashMessages::success( "Muutokset tallennettu" );
 
         header( "Location: /index.php?page=users" );
         exit;
