@@ -107,6 +107,15 @@ body {
     height: 25px;
 }
 
+.action-view {
+    text-indent: -9999px;
+    background-image: url( "/assets/images/view.png" );
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 25px;
+    height: 25px;
+}
+
 
 .action-delete:hover {
     background-color: rgb(230, 70, 70);

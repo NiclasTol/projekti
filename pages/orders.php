@@ -33,13 +33,13 @@ foreach( $orders as $order ) {
             <td>' . htmlspecialchars( $order->comment ) . '</td>
             <td class="number">' . number_format( get_order_total( $order->id, $db ), 2, ",", " " ) . ' €</td>
             <td>
-                <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '" title="Näytä"><img src="/assets/images/view.png" alt="Näytä" /></a>
+                <a class="action action-view" href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a>
                 <form method="post" class="inline-form">
                     <input type="hidden" name="delete" value="' . intval( $order->id ) . '" />
                     ' . CSRF::hidden_field() . '
                     <button class="action action-delete" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</button>
                 </form>
-                <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '" title="Muokkaa"><img src="/assets/images/edit.png" alt="Muokkaa" /></a>
+                <a class="action action-edit" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
             </td>
         </tr>
     ';
