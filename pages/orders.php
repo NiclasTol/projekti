@@ -1,9 +1,13 @@
 <?php
-$order_id = Request::get_int( "delete" );
+$order_id = Request::post_int( "delete" );
 
 if( $order_id > 0 ) {
-    delete_order( $order_id, $db );
-    FlashMessages::success( "Tilaus poistettu" );
+    if( ! CSRF::verify_token() ) {
+        FlashMessages::error( "Virheellinen tunniste" );
+    } else {
+        delete_order( $order_id, $db );
+        FlashMessages::success( "Tilaus poistettu" );
+    }
 
     header( "Location: /index.php?page=orders" );
     exit;
@@ -30,7 +34,11 @@ foreach( $orders as $order ) {
             <td class="number">' . number_format( get_order_total( $order->id, $db ), 2, ",", " " ) . ' €</td>
             <td>
                 <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '" title="Näytä"><img src="/assets/images/view.png" alt="Näytä" /></a>
-                <a class="action action-delete" href="/index.php?page=orders&delete=' . intval( $order->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')" title="Poista"><img src="/assets/images/delete.png" alt="Poista" /></a>
+                <form method="post" class="inline-form">
+                    <input type="hidden" name="delete" value="' . intval( $order->id ) . '" />
+                    ' . CSRF::hidden_field() . '
+                    <button class="action action-delete" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</button>
+                </form>
                 <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '" title="Muokkaa"><img src="/assets/images/edit.png" alt="Muokkaa" /></a>
             </td>
         </tr>
