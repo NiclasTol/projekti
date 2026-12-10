@@ -12,7 +12,9 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $username = trim( Request::post_string( "username" ) );
     $password = trim( Request::post_string( "password" ) );
 
-    if( strlen( $username ) < 4 ) {
+    if( ! CSRF::verify_token() ) {
+        FlashMessages::error( "Virheellinen tunniste" );
+    } elseif( strlen( $username ) < 4 ) {
         FlashMessages::error( "Käyttäjänimi on liian lyhyt" );
     } elseif( $username !== $user->username && username_exists( $username, $db ) ) {
         FlashMessages::error( "Käyttäjänimi on jo käytössä" );
@@ -43,6 +45,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <h3>Muokkaa käyttäjää</h3>
 <?php FlashMessages::show(); ?>
 <form method='post'>
+    <?php echo CSRF::hidden_field(); ?>
     <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
     <label>Salasana:</label> <input type="password" name="password" /><br />
     <button>Tallenna muutokset</button>

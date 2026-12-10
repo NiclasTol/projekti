@@ -38,7 +38,9 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         $order_rows[] = $order_row;
     }
 
-    if( count( $order_rows ) === 0 ) {
+    if( ! CSRF::verify_token() ) {
+        FlashMessages::error( "Virheellinen tunniste" );
+    } elseif( count( $order_rows ) === 0 ) {
         FlashMessages::error( "Lisää vähintään yksi rivi" );
     } elseif( strlen( $order->company ) === 0 ) {
         FlashMessages::error( "Yritys puuttuu" );
@@ -57,6 +59,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <h3>Muokkaa tilausta</h3>
 <?php FlashMessages::show(); ?>
 <form method="post">
+    <?php echo CSRF::hidden_field(); ?>
     <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" /><br />
     <label>Kommentti:</label> <input type="text" name="comment" value="<?php echo htmlspecialchars( $order->comment ); ?>" /><br />
 
