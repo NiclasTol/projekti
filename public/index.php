@@ -8,9 +8,13 @@ if( empty(  $_SESSION ["user_id"] ) ){
     require ( "../login.php");
     exit;
 }
-if( Request::get_bool( "logout" ) ) {
-    unset( $_SESSION["user_id"] );
-    session_regenerate_id( true );
+if( Request::post_int( "logout" ) === 1 ) {
+    if( ! CSRF::verify_token() ) {
+        FlashMessages::error( "Virheellinen tunniste" );
+    } else {
+        unset( $_SESSION["user_id"] );
+        session_regenerate_id( true );
+    }
 
     header( "Location: /" );
     exit;
@@ -35,7 +39,13 @@ if( Request::get_bool( "logout" ) ) {
         <li><a href="/">Etusivu</a></li>
         <li><a href="/index.php?page=users">Käyttäjät</a></li>
         <li><a href="/index.php?page=orders">Tilaukset</a></li>
-        <li><a href="/index.php?logout=true" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">Kirjaudu ulos</a></li>
+        <li>
+            <form method="post" class="inline-form">
+                <input type="hidden" name="logout" value="1" />
+                <?php echo CSRF::hidden_field(); ?>
+                <button onclick="return confirm('Haluatko varmasti kirjautua ulos?')">Kirjaudu ulos</button>
+            </form>
+        </li>
     </ul>
 
     <div class="content">
