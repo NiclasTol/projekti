@@ -34,6 +34,10 @@ class Request {
         return intval( $_GET[$param] ?? 0 );
     }
 
+     public static function post_int( string $param ): int {
+        return intval( $_POST[$param] ?? 0 );
+    }
+
     public static function get_bool( string $name ): bool {
         $value = $_GET[$name] ?? "";
 

@@ -1,9 +1,13 @@
 <?php
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
+    if( Request::post_string( "token" ) !== $_SESSION["token"] ) {}
     $username = trim( Request::post_string( "username" ) );
     $password = trim( Request::post_string( "password" ) );
 
-    if( strlen( $username ) < 4 ) {
+
+    if( Request::post_string( "token" ) !== $_SESSION["token"] ) {
+        FlashMessages::error( "Virheellinen tunniste" );
+    } elseif( strlen( $username ) < 4 ) {
         FlashMessages::error( "Käyttäjänimi on liian lyhyt" );
     } elseif( strlen( $password ) < 8 ) {
         FlashMessages::error( "Salasana on liian lyhyt" );
@@ -27,5 +31,6 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <form method="post">
     <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" /><br />
     <label>Salasana:</label> <input type="password" name="password" /><br />
+    <input type="hidden" name="token" value="<?php echo htmlspecialchars( $_SESSION["token"] ); ?>" />
     <button>Lisää käyttäjä</button>
 </form>

@@ -15,7 +15,11 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         if( ! $user_id ) {
             FlashMessages::error( "Käyttäjätunnus tai salasana väärin" );
         } else {
+            session_regenerate_id();
+
             $_SESSION["user_id"] = $user_id;
+            $_SESSION["token"] = bin2hex( random_bytes( 32 ) );
+
 
             header( "Location: /" );
             exit;

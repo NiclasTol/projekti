@@ -1,9 +1,11 @@
 <?php
 
-$user_id = Request::get_int( "delete" );
+$user_id = Request::post_int( "delete" );
 
 if( $user_id > 0 ) {
-    if( $user_id === get_current_user_id() ) {
+    if( Request::post_string( "token" ) !== $_SESSION["token"] ) {
+        FlashMessages::error( "Virheellinen tunniste" );
+    } elseif( $user_id === get_current_user_id() ) {
         FlashMessages::error( "Et voi poistaa itseäsi!" );
     } elseif( ! user_id_exists( $user_id, $db ) ) {
         FlashMessages::error( "Käyttäjää ei löydy" );
@@ -35,8 +37,12 @@ foreach( $users as $user ) {
         <tr>
             <td>' . htmlspecialchars( $user->username ) . '</td>
             <td>
-                <a class="action action-delete" href="/index.php?page=users&delete=' . intval( $user->id ) . '" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')" title="Poista"><img src="/assets/images/delete.png" alt="Poista" /></a>
-                <a class="action" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '" title="Muokkaa"><img src="/assets/images/edit.png" alt="Muokkaa" /></a>
+                <form method="post" class="inline-form">
+                    <input type="hidden" name="delete" value="' . intval( $user->id ) . '" />
+                    <input type="hidden" name="token" value="' . htmlspecialchars( $_SESSION["token"] ) . '" />
+                    <button class="action action-delete" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')">Poista</button>
+                </form>
+                <a class="action action-edit" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '">Muokkaa</a>
             </td>
         </tr>
     ';
