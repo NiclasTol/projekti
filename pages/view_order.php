@@ -33,15 +33,27 @@ $order_rows = get_order_rows( $order_id, $db );
         <th class="number">Yhteensä</th>
     </tr>
     <?php
+    $total = 0;
+
     foreach( $order_rows as $row ) {
+        $row_total = $row->quantity * $row->unit_price;
+        $total += $row_total;
+
         echo '
             <tr class="order-row">
                 <td>' . htmlspecialchars( $row->description ) . '</td>
                 <td class="number">' . number_format( $row->quantity, 2, ",", " " ) . '</td>
                 <td class="number">' . number_format( $row->unit_price, 2, ",", " " ) . ' €</td>
-                <td class="number">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . ' €</td>
+                <td class="number">' . number_format( $row_total, 2, ",", " " ) . ' €</td>
             </tr>
         ';
     }
+
+    echo '
+    <tr>
+        <td colspan="3"><strong>Yhteensä</strong></td>
+        <td class="number"><strong>' . number_format( $total, 2, ",", " " ) . ' €</strong></td>
+    </tr>
+    ';
     ?>
 </table>
