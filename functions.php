@@ -70,6 +70,14 @@ function get_order_total( int $order_id, PDO $db ): float {
     return (float) ( $result["total"] ?? 0 );
 }
 
+function parse_price( string|float|int $value ): float {
+    if( is_string( $value ) ) {
+        $value = str_replace( ",", ".", trim( $value ) );
+    }
+
+    return floatval( $value );
+}
+
 /**
  * @param array<OrderRow> $order_rows
  */

@@ -14,8 +14,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $unit_prices = Request::post_array( "unit_price" );
 
     foreach( $descriptions as $i => $description ) {
-        $quantity = floatval( str_replace( ",", ".", $quantities[$i] ?? "" ) );
-        $unit_price = floatval( str_replace( ",", ".", $unit_prices[$i] ?? "" ) );
+        $quantity = parse_price( $quantities[$i] ?? "" );
+        $unit_price = parse_price( $unit_prices[$i] ?? "" );
 
         if( $description === "" && $quantity == 0 && $unit_price == 0 ) {
             continue;
