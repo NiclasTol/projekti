@@ -182,3 +182,7 @@ form label {
 #menu li button:hover {
     background-color: rgb(45, 145, 217);
 }
+
+#menu .inline-form {
+    top: 0;
+}
