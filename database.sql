@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 02, 2026 at 06:02 PM
+-- Generation Time: Dec 13, 2026 at 09:09 PM
 -- Server version: 13.0.2-MariaDB
 -- PHP Version: 8.6.0
 
@@ -24,7 +24,11 @@ SET time_zone = "+00:00";
 CREATE TABLE `orders` (
   `id` int(10) UNSIGNED NOT NULL,
   `company` varchar(64) NOT NULL,
-  `comment` varchar(128) NOT NULL
+  `comment` varchar(128) NOT NULL,
+  `person` varchar(64) NOT NULL DEFAULT '',
+  `street_address` varchar(128) NOT NULL DEFAULT '',
+  `postal_code` varchar(10) NOT NULL DEFAULT '',
+  `city` varchar(64) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_swedish_ci;
 
 -- --------------------------------------------------------
