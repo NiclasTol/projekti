@@ -66,6 +66,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             <th>Nimike</th>
             <th>Määrä</th>
             <th>Hinta</th>
+            <th class="number">Yhteensä</th>
             <th>Poista</th>
         </tr>
         <?php
@@ -75,6 +76,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
                     <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
                     <td><input type="text" name="quantity[]" size="5" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
                     <td><input type="text" name="unit_price[]" size="5" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
+                    <td class="number row-total">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . '</td>
                     <td><a href="#" class="delete-row">Poista</a></td>
                 </tr>
             ';
@@ -84,12 +86,14 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             <td><input type="text" name="description[]" /></td>
             <td><input type="text" name="quantity[]" size="5" /></td>
             <td><input type="text" name="unit_price[]" size="5" /></td>
+            <td class="number row-total">0,00</td>
             <td><a href="#" class="delete-row">Poista</a></td>
         </tr>
         <tr id="add-row-tr">
-            <td colspan="4"><button id="add-row">Lisää rivi</button></td>
+            <td colspan="5"><button id="add-row">Lisää rivi</button></td>
         </tr>
     </table>
+    <p>Yhteensä: <strong><span id="order-total">0,00</span> €</strong></p>
     <button>Lisää tilaus</button>
 </form>
 
