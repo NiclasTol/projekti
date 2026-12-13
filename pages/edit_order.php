@@ -14,6 +14,10 @@ if( ! $order ) {
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $order->company = trim( Request::post_string( "company" ) );
     $order->comment = trim( Request::post_string( "comment" ) );
+    $order->person = trim( Request::post_string( "person" ) );
+    $order->street_address = trim( Request::post_string( "street_address" ) );
+    $order->postal_code = trim( Request::post_string( "postal_code" ) );
+    $order->city = trim( Request::post_string( "city" ) );
 
     $order_rows = [];
 
@@ -46,6 +50,8 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         FlashMessages::error( "Yritys puuttuu" );
     } elseif( strlen( $order->comment ) === 0 ) {
         FlashMessages::error( "Kommentti puuttuu" );
+    } elseif( strlen( $order->postal_code ) > 0 && ! ctype_digit( $order->postal_code ) ) {
+        FlashMessages::error( "Postinumerossa saa olla vain numeroita" );
     } else {
         update_order( $order, $order_rows, $db );
         FlashMessages::success( "Tilaus tallennettu" );
@@ -62,6 +68,10 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     <?php echo CSRF::hidden_field(); ?>
     <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" /><br />
     <label>Kommentti:</label> <input type="text" name="comment" value="<?php echo htmlspecialchars( $order->comment ); ?>" /><br />
+    <label>Henkilö:</label> <input type="text" name="person" value="<?php echo htmlspecialchars( $order->person ); ?>" /><br />
+    <label>Lähiosoite:</label> <input type="text" name="street_address" value="<?php echo htmlspecialchars( $order->street_address ); ?>" /><br />
+    <label>Postinumero:</label> <input type="text" name="postal_code" value="<?php echo htmlspecialchars( $order->postal_code ); ?>" /><br />
+    <label>Postitoimipaikka:</label> <input type="text" name="city" value="<?php echo htmlspecialchars( $order->city ); ?>" /><br />
 
     <table class="table">
         <tr>

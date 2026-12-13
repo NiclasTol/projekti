@@ -23,6 +23,22 @@ $order_rows = get_order_rows( $order_id, $db );
         <td>Kommentti</td>
         <td><?php echo htmlspecialchars( $order->comment ); ?></td>
     </tr>
+    <tr>
+        <td>Henkilö</td>
+        <td><?php echo htmlspecialchars( $order->person ); ?></td>
+    </tr>
+    <tr>
+        <td>Lähiosoite</td>
+        <td><?php echo htmlspecialchars( $order->street_address ); ?></td>
+    </tr>
+    <tr>
+        <td>Postinumero</td>
+        <td><?php echo htmlspecialchars( $order->postal_code ); ?></td>
+    </tr>
+    <tr>
+        <td>Postitoimipaikka</td>
+        <td><?php echo htmlspecialchars( $order->city ); ?></td>
+    </tr>
 </table>
 
 <table class="table">
@@ -50,10 +66,10 @@ $order_rows = get_order_rows( $order_id, $db );
     }
 
     echo '
-    <tr>
-        <td colspan="3"><strong>Yhteensä</strong></td>
-        <td class="number"><strong>' . number_format( $total, 2, ",", " " ) . ' €</strong></td>
-    </tr>
+        <tr>
+            <td colspan="3"><strong>Yhteensä</strong></td>
+            <td class="number"><strong>' . number_format( $total, 2, ",", " " ) . ' €</strong></td>
+        </tr>
     ';
     ?>
 </table>

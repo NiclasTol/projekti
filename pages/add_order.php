@@ -1,11 +1,19 @@
 <?php
 $company = "";
 $comment = "";
+$person = "";
+$street_address = "";
+$postal_code = "";
+$city = "";
 $order_rows = [];
 
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $company = trim( Request::post_string( "company" ) );
     $comment = trim( Request::post_string( "comment" ) );
+    $person = trim( Request::post_string( "person" ) );
+    $street_address = trim( Request::post_string( "street_address" ) );
+    $postal_code = trim( Request::post_string( "postal_code" ) );
+    $city = trim( Request::post_string( "city" ) );
 
     $order_rows = [];
 
@@ -38,10 +46,16 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         FlashMessages::error( "Yritys puuttuu" );
     } elseif( strlen( $comment ) === 0 ) {
         FlashMessages::error( "Kommentti puuttuu" );
+    } elseif( strlen( $postal_code ) > 0 && ! ctype_digit( $postal_code ) ) {
+        FlashMessages::error( "Postinumerossa saa olla vain numeroita" );
     } else {
         $order = new Order(
             company: $company,
             comment: $comment,
+            person: $person,
+            street_address: $street_address,
+            postal_code: $postal_code,
+            city: $city,
         );
 
         add_order( $order, $order_rows, $db );
@@ -60,6 +74,10 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     <?php echo CSRF::hidden_field(); ?>
     <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $company ); ?>" /><br />
     <label>Kommentti:</label> <input type="text" name="comment" value="<?php echo htmlspecialchars( $comment ); ?>" /><br />
+    <label>Henkilö:</label> <input type="text" name="person" value="<?php echo htmlspecialchars( $person ); ?>" /><br />
+    <label>Lähiosoite:</label> <input type="text" name="street_address" value="<?php echo htmlspecialchars( $street_address ); ?>" /><br />
+    <label>Postinumero:</label> <input type="text" name="postal_code" value="<?php echo htmlspecialchars( $postal_code ); ?>" /><br />
+    <label>Postitoimipaikka:</label> <input type="text" name="city" value="<?php echo htmlspecialchars( $city ); ?>" /><br />
 
     <table class="table">
         <tr>

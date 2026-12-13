@@ -83,11 +83,29 @@ function parse_price( string|float|int $value ): float {
  */
 function add_order( Order $order, array $order_rows, PDO $db ) {
     $stmt = $db->prepare(
-        "INSERT INTO orders (company, comment) VALUES (:company, :comment)"
+        "INSERT INTO orders (
+            company,
+            comment,
+            person,
+            street_address,
+            postal_code,
+            city
+        ) VALUES (
+            :company,
+            :comment,
+            :person,
+            :street_address,
+            :postal_code,
+            :city
+        )"
     );
     $stmt->execute( [
         ":company" => $order->company,
         ":comment" => $order->comment,
+        ":person" => $order->person,
+        ":street_address" => $order->street_address,
+        ":postal_code" => $order->postal_code,
+        ":city" => $order->city,
     ] );
 
     $id = (int) $db->lastInsertId();
@@ -235,7 +253,7 @@ function update_user( User $user, PDO $db ): void {
 }
 
 function get_order( int $order_id, PDO $db ): ?Order {
-    $stmt = $db->prepare( "SELECT id, company, comment FROM orders WHERE id = :id LIMIT 1" );
+    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city FROM orders WHERE id = :id LIMIT 1" );
     $stmt->execute( [ ":id" => $order_id ] );
     $result = $stmt->fetch( PDO::FETCH_ASSOC );
 
@@ -246,6 +264,10 @@ function get_order( int $order_id, PDO $db ): ?Order {
     return new Order(
         company: $result["company"],
         comment: $result["comment"],
+        person: $result["person"],
+        street_address: $result["street_address"],
+        postal_code: $result["postal_code"],
+        city: $result["city"],
         id: $result["id"],
     );
 }
@@ -254,10 +276,23 @@ function get_order( int $order_id, PDO $db ): ?Order {
  * @param array<OrderRow> $order_rows
  */
 function update_order( Order $order, array $order_rows, PDO $db ): void {
-    $stmt = $db->prepare( "UPDATE orders SET company = :company, comment = :comment WHERE id = :id" );
+    $stmt = $db->prepare(
+        "UPDATE orders SET
+            company = :company,
+            comment = :comment,
+            person = :person,
+            street_address = :street_address,
+            postal_code = :postal_code,
+            city = :city
+        WHERE id = :id"
+    );
     $stmt->execute( [
         ":company" => $order->company,
         ":comment" => $order->comment,
+        ":person" => $order->person,
+        ":street_address" => $order->street_address,
+        ":postal_code" => $order->postal_code,
+        ":city" => $order->city,
         ":id" => $order->id,
     ] );
 
