@@ -56,6 +56,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             street_address: $street_address,
             postal_code: $postal_code,
             city: $city,
+            user_id: get_current_user_id(),
         );
 
         add_order( $order, $order_rows, $db );

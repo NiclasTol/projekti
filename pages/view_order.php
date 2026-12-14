@@ -11,6 +11,7 @@ if( ! $order ) {
 }
 
 $order_rows = get_order_rows( $order_id, $db );
+$creator = get_user( $order->user_id, $db );
 ?>
 <h3>Tilauksen tiedot</h3>
 
@@ -38,6 +39,10 @@ $order_rows = get_order_rows( $order_id, $db );
     <tr>
         <td>Postitoimipaikka</td>
         <td><?php echo htmlspecialchars( $order->city ); ?></td>
+    </tr>
+    <tr>
+        <td>Tekijä</td>
+        <td><?php echo $creator ? htmlspecialchars( $creator->username ) : "Tuntematon"; ?></td>
     </tr>
 </table>
 

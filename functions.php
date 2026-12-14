@@ -89,14 +89,16 @@ function add_order( Order $order, array $order_rows, PDO $db ) {
             person,
             street_address,
             postal_code,
-            city
+            city,
+            user_id
         ) VALUES (
             :company,
             :comment,
             :person,
             :street_address,
             :postal_code,
-            :city
+            :city,
+            :user_id
         )"
     );
     $stmt->execute( [
@@ -106,6 +108,7 @@ function add_order( Order $order, array $order_rows, PDO $db ) {
         ":street_address" => $order->street_address,
         ":postal_code" => $order->postal_code,
         ":city" => $order->city,
+        ":user_id" => $order->user_id,
     ] );
 
     $id = (int) $db->lastInsertId();
@@ -253,7 +256,7 @@ function update_user( User $user, PDO $db ): void {
 }
 
 function get_order( int $order_id, PDO $db ): ?Order {
-    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city FROM orders WHERE id = :id LIMIT 1" );
+    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city, user_id FROM orders WHERE id = :id LIMIT 1" );
     $stmt->execute( [ ":id" => $order_id ] );
     $result = $stmt->fetch( PDO::FETCH_ASSOC );
 
@@ -268,6 +271,7 @@ function get_order( int $order_id, PDO $db ): ?Order {
         street_address: $result["street_address"],
         postal_code: $result["postal_code"],
         city: $result["city"],
+        user_id: $result["user_id"],
         id: $result["id"],
     );
 }

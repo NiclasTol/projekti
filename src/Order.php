@@ -7,6 +7,7 @@ class Order {
         public string $street_address = "",
         public string $postal_code = "",
         public string $city = "",
+        public int $user_id = 0,
         public ?int $id = null,
     ) {}
 }

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 13, 2026 at 09:09 PM
+-- Generation Time: Dec 14, 2026 at 07:05 PM
 -- Server version: 13.0.2-MariaDB
 -- PHP Version: 8.6.0
 
@@ -28,7 +28,8 @@ CREATE TABLE `orders` (
   `person` varchar(64) NOT NULL DEFAULT '',
   `street_address` varchar(128) NOT NULL DEFAULT '',
   `postal_code` varchar(10) NOT NULL DEFAULT '',
-  `city` varchar(64) NOT NULL DEFAULT ''
+  `city` varchar(64) NOT NULL DEFAULT '',
+  `user_id` int(10) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_swedish_ci;
 
 -- --------------------------------------------------------
