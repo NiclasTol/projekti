@@ -48,5 +48,5 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     <?php echo CSRF::hidden_field(); ?>
     <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $user->username ); ?>" /><br />
     <label>Salasana:</label> <input type="password" name="password" /><br />
-    <button>Tallenna muutokset</button>
+    <button class="button">Tallenna muutokset</button>
 </form>
