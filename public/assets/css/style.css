@@ -168,6 +168,8 @@ body {
 form label {
     display: inline-block;
     width: 120px;
+    vertical-align: top;
+    padding-top: 6px;
 }
 
 #menu li button {
@@ -185,4 +187,22 @@ form label {
 
 #menu .inline-form {
     top: 0;
+}
+
+form input[type="text"],
+form input[type="password"],
+form textarea {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+form > input[type="text"],
+form > input[type="password"],
+form > textarea {
+    width: 300px;
+    margin-bottom: 8px;
 }

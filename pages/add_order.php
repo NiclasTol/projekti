@@ -109,11 +109,11 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
             <td><a href="#" class="delete-row">Poista</a></td>
         </tr>
         <tr id="add-row-tr">
-            <td colspan="5"><button id="add-row">Lisää rivi</button></td>
+            <td colspan="5"><button id="add-row" class="button">Lisää rivi</button></td>
         </tr>
     </table>
     <p>Yhteensä: <strong><span id="order-total">0,00</span> €</strong></p>
-    <button>Lisää tilaus</button>
+    <button class="button">Lisää tilaus</button>
 </form>
 
 <script src="/assets/js/orders.js"></script>
