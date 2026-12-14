@@ -1,5 +1,5 @@
 function parseNumber( value ) {
-    return parseFloat( value.replace( ",", "." ) ) || 0;
+    return parseFloat( value.replaceAll( " ", "" ).replace( ",", "." ) ) || 0;
 }
 
 function formatNumber( value ) {

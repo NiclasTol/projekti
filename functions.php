@@ -72,7 +72,8 @@ function get_order_total( int $order_id, PDO $db ): float {
 
 function parse_price( string|float|int $value ): float {
     if( is_string( $value ) ) {
-        $value = str_replace( ",", ".", trim( $value ) );
+        $value = str_replace ( ",", ".", trim( $value ) );
+        $value = str_replace ( " ", "", $value );
     }
 
     return floatval( $value );
