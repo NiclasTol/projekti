@@ -23,6 +23,7 @@ function get_orders( $db ) {
         $orders[] = new Order(
             company: $row["company"],
             comment: $row["comment"],
+            invoiced: (bool) $row["invoiced"],
             id: (int) $row["id"],
         );
     }
@@ -257,7 +258,7 @@ function update_user( User $user, PDO $db ): void {
 }
 
 function get_order( int $order_id, PDO $db ): ?Order {
-    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city, user_id FROM orders WHERE id = :id LIMIT 1" );
+    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city, user_id, invoiced FROM orders WHERE id = :id LIMIT 1" );
     $stmt->execute( [ ":id" => $order_id ] );
     $result = $stmt->fetch( PDO::FETCH_ASSOC );
 
@@ -273,6 +274,7 @@ function get_order( int $order_id, PDO $db ): ?Order {
         postal_code: $result["postal_code"],
         city: $result["city"],
         user_id: $result["user_id"],
+        invoiced: (bool) $result["invoiced"],
         id: $result["id"],
     );
 }
@@ -331,5 +333,11 @@ function update_order( Order $order, array $order_rows, PDO $db ): void {
 
 function delete_order( int $order_id, PDO $db ): void {
     $stmt = $db->prepare( "DELETE FROM orders WHERE id = :id" );
+    $stmt->execute( [ ":id" => $order_id ] );
+}
+
+
+function invoice_order( int $order_id, PDO $db ): void {
+    $stmt = $db->prepare( "UPDATE orders SET invoiced = 1 WHERE id = :id" );
     $stmt->execute( [ ":id" => $order_id ] );
 }

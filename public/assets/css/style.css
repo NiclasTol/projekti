@@ -206,3 +206,7 @@ form > textarea {
     width: 300px;
     margin-bottom: 8px;
 }
+
+.table tr.invoiced td {
+    background-color: rgb(200, 240, 200);
+}

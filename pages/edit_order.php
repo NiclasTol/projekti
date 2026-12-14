@@ -11,6 +11,13 @@ if( ! $order ) {
     exit;
 }
 
+if( $order->invoiced ) {
+    FlashMessages::error( "Laskutettua tilausta ei voi muokata" );
+
+    header( "Location: /index.php?page=orders" );
+    exit;
+}
+
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $order->company = trim( Request::post_string( "company" ) );
     $order->comment = trim( Request::post_string( "comment" ) );
