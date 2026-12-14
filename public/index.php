@@ -36,9 +36,8 @@ if( Request::post_int( "logout" ) === 1 ) {
     <h1 id="logo">Tilausjärjestelmä!</h1>
 
     <ul id="menu">
-        <li><a href="/">Etusivu</a></li>
-        <li><a href="/index.php?page=users">Käyttäjät</a></li>
         <li><a href="/index.php?page=orders">Tilaukset</a></li>
+        <li><a href="/index.php?page=users">Käyttäjät</a></li>
         <li>
             <form method="post" class="inline-form">
                 <input type="hidden" name="logout" value="1" />
@@ -52,7 +51,7 @@ if( Request::post_int( "logout" ) === 1 ) {
         <?php
         FlashMessages::show();
 
-        $page = Request::get_string( "page", "home" );
+        $page = Request::get_string( "page", "orders" );
         $page = preg_replace( "/[^a-z0-9_]/", "", $page );
         $page_file = __DIR__ . "/../pages/" . $page . ".php";
 
