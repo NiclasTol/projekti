@@ -28,6 +28,14 @@ $orders = get_orders( $db );
 <?php
 $total = 0;
 
+if( count( $orders ) === 0 ) {
+    echo '
+        <tr>
+            <td colspan="4">Ei tilauksia</td>
+        </tr>
+    ';
+}
+
 foreach( $orders as $order ) {
     $order_total = get_order_total( $order->id, $db );
     $total += $order_total;
