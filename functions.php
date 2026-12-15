@@ -24,6 +24,8 @@ function get_orders( $db ) {
             company: $row["company"],
             comment: $row["comment"],
             invoiced: (bool) $row["invoiced"],
+            invoice_id: $row["invoice_id"],
+            invoice_number: (int) $row["invoice_number"],
             id: (int) $row["id"],
         );
     }
@@ -73,8 +75,8 @@ function get_order_total( int $order_id, PDO $db ): float {
 
 function parse_price( string|float|int $value ): float {
     if( is_string( $value ) ) {
-        $value = str_replace ( ",", ".", trim( $value ) );
-        $value = str_replace ( " ", "", $value );
+        $value = str_replace( ",", ".", trim( $value ) );
+        $value = str_replace( " ", "", $value );
     }
 
     return floatval( $value );
@@ -258,7 +260,7 @@ function update_user( User $user, PDO $db ): void {
 }
 
 function get_order( int $order_id, PDO $db ): ?Order {
-    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city, user_id, invoiced FROM orders WHERE id = :id LIMIT 1" );
+    $stmt = $db->prepare( "SELECT id, company, comment, person, street_address, postal_code, city, user_id, invoiced, invoice_id, invoice_number FROM orders WHERE id = :id LIMIT 1" );
     $stmt->execute( [ ":id" => $order_id ] );
     $result = $stmt->fetch( PDO::FETCH_ASSOC );
 
@@ -275,6 +277,8 @@ function get_order( int $order_id, PDO $db ): ?Order {
         city: $result["city"],
         user_id: $result["user_id"],
         invoiced: (bool) $result["invoiced"],
+        invoice_id: $result["invoice_id"],
+        invoice_number: (int) $result["invoice_number"],
         id: $result["id"],
     );
 }
@@ -336,8 +340,88 @@ function delete_order( int $order_id, PDO $db ): void {
     $stmt->execute( [ ":id" => $order_id ] );
 }
 
+function invoice_order( int $order_id, string $invoice_id, int $invoice_number, PDO $db ): void {
+    $stmt = $db->prepare( "UPDATE orders SET invoiced = 1, invoice_id = :invoice_id, invoice_number = :invoice_number WHERE id = :id" );
+    $stmt->execute( [
+        ":invoice_id" => $invoice_id,
+        ":invoice_number" => $invoice_number,
+        ":id" => $order_id,
+    ] );
+}
 
-function invoice_order( int $order_id, PDO $db ): void {
-    $stmt = $db->prepare( "UPDATE orders SET invoiced = 1 WHERE id = :id" );
-    $stmt->execute( [ ":id" => $order_id ] );
+/**
+ * @param array<OrderRow> $order_rows
+ */
+function create_invoice( Order $order, array $order_rows ): ?array {
+    $settings = require( "settings.php" );
+    $rows = [];
+
+    foreach( $order_rows as $row ) {
+        $rows[] = [
+            "name" => $row->description,
+            "quantity" => $row->quantity,
+            "unit_price" => $row->unit_price,
+            "vat" => 25.5,
+            "price_incl_vat" => false,
+        ];
+    }
+
+    $ch = curl_init( "https://oma.laskuhari.fi/api/v1/invoices" );
+
+    curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
+    curl_setopt( $ch, CURLOPT_HTTPHEADER, [
+        "Content-type: application/json; charset=UTF-8",
+        "Authorization: Bearer " . $settings["laskuhari_api_key"],
+    ] );
+    curl_setopt( $ch, CURLOPT_POST, true );
+    curl_setopt( $ch, CURLOPT_POSTFIELDS, json_encode( [
+        "billing_address" => [
+            "company" => $order->company,
+            "person" => $order->person,
+            "street_lines" => [ $order->street_address ],
+            "postcode" => $order->postal_code,
+            "city" => $order->city,
+        ],
+        "rows" => $rows,
+    ] ) );
+
+    $response = curl_exec( $ch );
+
+    if( $response === false ) {
+        return null;
+    }
+
+    $json = json_decode( $response, true );
+
+    if( ! isset( $json["data"]["id"] ) ) {
+        return null;
+    }
+
+    return $json["data"];
+}
+
+
+function get_invoice_pdf_url( string $invoice_id ): ?string {
+    $settings = require( "settings.php" );
+
+    $ch = curl_init( "https://oma.laskuhari.fi/api/v1/invoices/" . $invoice_id . "/pdf-link" );
+
+    curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
+    curl_setopt( $ch, CURLOPT_HTTPHEADER, [
+        "Authorization: Bearer " . $settings["laskuhari_api_key"],
+    ] );
+
+    $response = curl_exec( $ch );
+
+    if( $response === false ) {
+        return null;
+    }
+
+    $json = json_decode( $response, true );
+
+    if( ! isset( $json["data"]["url"] ) ) {
+        return null;
+    }
+
+    return $json["data"]["url"];
 }

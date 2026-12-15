@@ -9,6 +9,8 @@ class Order {
         public string $city = "",
         public int $user_id = 0,
         public bool $invoiced = false,
+        public string $invoice_id = "",
+        public int $invoice_number = 0,
         public ?int $id = null,
     ) {}
 }

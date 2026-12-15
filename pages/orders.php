@@ -17,14 +17,49 @@ if( $order_id > 0 ) {
     exit;
 }
 
-$invoice_id = Request::post_int( "invoice" );
+$invoice_order_id = Request::post_int( "invoice" );
 
-if( $invoice_id > 0 ) {
+if( $invoice_order_id > 0 ) {
+    $order = get_order( $invoice_order_id, $db );
+
     if( ! CSRF::verify_token() ) {
         FlashMessages::error( "Virheellinen tunniste" );
+    } elseif( ! $order ) {
+        FlashMessages::error( "Tilausta ei löydy" );
+    } elseif( $order->invoiced ) {
+        FlashMessages::error( "Tilaus on jo laskutettu" );
     } else {
-        invoice_order( $invoice_id, $db );
-        FlashMessages::success( "Tilaus laskutettu" );
+        $order_rows = get_order_rows( $invoice_order_id, $db );
+        $invoice = create_invoice( $order, $order_rows );
+
+        if( ! $invoice ) {
+            FlashMessages::error( "Laskun luonti epäonnistui" );
+        } else {
+            invoice_order( $invoice_order_id, $invoice["id"], (int) $invoice["number"], $db );
+            FlashMessages::success( "Lasku #" . $invoice["number"] . " luotu" );
+        }
+    }
+
+    header( "Location: /index.php?page=orders" );
+    exit;
+}
+
+$download_order_id = Request::get_int( "download_invoice" );
+
+if( $download_order_id > 0 ) {
+    $order = get_order( $download_order_id, $db );
+
+    if( ! $order || $order->invoice_id === "" ) {
+        FlashMessages::error( "Laskua ei löydy" );
+    } else {
+        $url = get_invoice_pdf_url( $order->invoice_id );
+
+        if( ! $url ) {
+            FlashMessages::error( "Laskun lataus epäonnistui" );
+        } else {
+            header( "Location: " . $url );
+            exit;
+        }
     }
 
     header( "Location: /index.php?page=orders" );
@@ -63,6 +98,10 @@ foreach( $orders as $order ) {
 
     if( $order->invoiced ) {
         $row_class = "invoiced";
+
+        if( $order->invoice_number > 0 ) {
+            $buttons = '<a class="action" href="/index.php?page=orders&download_invoice=' . intval( $order->id ) . '">Lataa lasku #' . intval( $order->invoice_number ) . '</a>';
+        }
     } else {
         $buttons = '
             <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>

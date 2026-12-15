@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 14, 2026 at 09:51 PM
+-- Generation Time: Dec 15, 2026 at 07:32 PM
 -- Server version: 13.0.2-MariaDB
 -- PHP Version: 8.6.0
 
@@ -30,7 +30,9 @@ CREATE TABLE `orders` (
   `postal_code` varchar(10) NOT NULL DEFAULT '',
   `city` varchar(64) NOT NULL DEFAULT '',
   `user_id` int(10) UNSIGNED NOT NULL DEFAULT 0,
-  `invoiced` tinyint(1) NOT NULL DEFAULT 0
+  `invoiced` tinyint(1) NOT NULL DEFAULT 0,
+  `invoice_id` varchar(36) NOT NULL DEFAULT '',
+  `invoice_number` int(10) UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_swedish_ci;
 
 -- --------------------------------------------------------
