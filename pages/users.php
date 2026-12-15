@@ -37,12 +37,12 @@ foreach( $users as $user ) {
         <tr>
             <td>' . htmlspecialchars( $user->username ) . '</td>
             <td>
+                <a class="action" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '">Muokkaa</a>
                 <form method="post" class="inline-form">
                     <input type="hidden" name="delete" value="' . intval( $user->id ) . '" />
                     ' . CSRF::hidden_field() . '
                     <button class="action action-delete" onclick="return confirm(\'Haluatko varmasti poistaa käyttäjän?\')">Poista</button>
                 </form>
-                <a class="action action-edit" href="/index.php?page=edit_user&id=' . intval( $user->id ) . '">Muokkaa</a>
             </td>
         </tr>
     ';

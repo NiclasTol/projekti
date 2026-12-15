@@ -79,6 +79,7 @@ body {
     color: white;
     background-color: rgb(21, 60, 167);
     border: none;
+    font-family: Arial, sans-serif;
     font-size: 13px;
     cursor: pointer;
     box-sizing: border-box;
@@ -90,32 +91,7 @@ body {
 
 .action-delete {
     background-color: rgb(200, 40, 40);
-    text-indent: -9999px;
-    background-image: url( "/assets/images/delete.png" );
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 25px;
-    height: 25px;
 }
-
-.action-edit {
-    text-indent: -9999px;
-    background-image: url( "/assets/images/edit.png" );
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 25px;
-    height: 25px;
-}
-
-.action-view {
-    text-indent: -9999px;
-    background-image: url( "/assets/images/view.png" );
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 25px;
-    height: 25px;
-}
-
 
 .action-delete:hover {
     background-color: rgb(230, 70, 70);

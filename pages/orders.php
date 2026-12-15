@@ -65,6 +65,7 @@ foreach( $orders as $order ) {
         $row_class = "invoiced";
     } else {
         $buttons = '
+            <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
             <form method="post" class="inline-form">
                 <input type="hidden" name="invoice" value="' . intval( $order->id ) . '" />
                 ' . CSRF::hidden_field() . '
@@ -75,7 +76,6 @@ foreach( $orders as $order ) {
                 ' . CSRF::hidden_field() . '
                 <button class="action action-delete" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</button>
             </form>
-            <a class="action action-edit" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
         ';
     }
 
@@ -85,7 +85,7 @@ foreach( $orders as $order ) {
             <td>' . htmlspecialchars( $order->comment ) . '</td>
             <td class="number">' . number_format( $order_total, 2, ",", " " ) . ' €</td>
             <td>
-                <a class="action action-view" href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a>
+                <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a>
                 ' . $buttons . '
             </td>
         </tr>
