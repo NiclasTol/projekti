@@ -5,7 +5,7 @@ $order = get_order( $order_id, $db );
 $order_rows = get_order_rows( $order_id, $db );
 
 if( ! $order ) {
-     FlashMessages::error( "Tilausta ei löydy" );
+    FlashMessages::error( "Tilausta ei löydy" );
 
     header( "Location: /index.php?page=orders" );
     exit;
@@ -69,51 +69,79 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 }
 ?>
 
-<h3>Muokkaa tilausta</h3>
+<div class="heading">
+    <div>
+        <h1>Muokkaa tilausta #<?php echo intval( $order->id ); ?></h1>
+        <p>Päivitä asiakkaan tiedot ja tilausrivit.</p>
+    </div>
+    <a class="button secondary" href="/index.php?page=view_order&id=<?php echo intval( $order->id ); ?>">← Takaisin</a>
+</div>
+
 <?php FlashMessages::show(); ?>
+
 <form method="post">
     <?php echo CSRF::hidden_field(); ?>
-    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" autofocus /><br />
-    <label>Henkilö:</label> <input type="text" name="person" value="<?php echo htmlspecialchars( $order->person ); ?>" /><br />
-    <label>Lähiosoite:</label> <input type="text" name="street_address" value="<?php echo htmlspecialchars( $order->street_address ); ?>" /><br />
-    <label>Postinumero:</label> <input type="text" name="postal_code" value="<?php echo htmlspecialchars( $order->postal_code ); ?>" /><br />
-    <label>Postitoimipaikka:</label> <input type="text" name="city" value="<?php echo htmlspecialchars( $order->city ); ?>" /><br />
-    <label>Kommentti:</label> <textarea name="comment" rows="4"><?php echo htmlspecialchars( $order->comment ); ?></textarea><br />
+    <div class="card pad section">
+        <h2>Asiakkaan tiedot</h2>
+        <div class="fields">
+            <label>Yritys<input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" autofocus /></label>
+            <label>Henkilö<input type="text" name="person" value="<?php echo htmlspecialchars( $order->person ); ?>" /></label>
+            <label>Lähiosoite<input type="text" name="street_address" value="<?php echo htmlspecialchars( $order->street_address ); ?>" /></label>
+            <label>Postinumero<input type="text" name="postal_code" inputmode="numeric" value="<?php echo htmlspecialchars( $order->postal_code ); ?>" /></label>
+            <label>Postitoimipaikka<input type="text" name="city" value="<?php echo htmlspecialchars( $order->city ); ?>" /></label>
+            <label class="wide">Kommentti<textarea name="comment" rows="3"><?php echo htmlspecialchars( $order->comment ); ?></textarea></label>
+        </div>
+    </div>
 
-    <table class="table">
-        <tr>
-            <th>Nimike</th>
-            <th>Määrä</th>
-            <th>Hinta</th>
-            <th class="number">Yhteensä</th>
-            <th>Poista</th>
-        </tr>
-        <?php
-        foreach( $order_rows as $row ) {
-            echo '
-                <tr class="order-row">
-                    <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
-                    <td><input type="text" name="quantity[]" size="5" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
-                    <td><input type="text" name="unit_price[]" size="5" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
-                    <td class="number row-total">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . '</td>
-                    <td><a href="#" class="delete-row">Poista</a></td>
-                </tr>
-            ';
-        }
-        ?>
-        <tr class="order-row">
-            <td><input type="text" name="description[]" /></td>
-            <td><input type="text" name="quantity[]" size="5" /></td>
-            <td><input type="text" name="unit_price[]" size="5" /></td>
-            <td class="number row-total">0,00</td>
-            <td><a href="#" class="delete-row">Poista</a></td>
-        </tr>
-        <tr id="add-row-tr">
-            <td colspan="5"><button id="add-row" class="button">Lisää rivi</button></td>
-        </tr>
-    </table>
-    <p>Yhteensä: <strong><span id="order-total">0,00</span> €</strong></p>
-    <button class="button">Tallenna muutokset</button>
+    <div class="card section">
+        <div class="pad">
+            <h2>Tilausrivit</h2>
+        </div>
+        <div class="scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nimike</th>
+                        <th>Määrä</th>
+                        <th>Hinta (€)</th>
+                        <th class="money">Yhteensä</th>
+                        <th>Poista</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    foreach( $order_rows as $row ) {
+                        echo '
+                            <tr class="order-row">
+                                <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
+                                <td><input type="text" name="quantity[]" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
+                                <td><input type="text" name="unit_price[]" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
+                                <td class="money row-total">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . '</td>
+                                <td><a href="#" class="button danger small delete-row">Poista</a></td>
+                            </tr>
+                        ';
+                    }
+                    ?>
+                    <tr class="order-row">
+                        <td><input type="text" name="description[]" /></td>
+                        <td><input type="text" name="quantity[]" /></td>
+                        <td><input type="text" name="unit_price[]" /></td>
+                        <td class="money row-total">0,00</td>
+                        <td><a href="#" class="button danger small delete-row">Poista</a></td>
+                    </tr>
+                    <tr id="add-row-tr">
+                        <td colspan="5"><button id="add-row" class="secondary">＋ Lisää rivi</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="total">Yhteensä <strong><span id="order-total">0,00</span> €</strong></div>
+    </div>
+
+    <div class="form-actions">
+        <a class="button secondary" href="/index.php?page=view_order&id=<?php echo intval( $order->id ); ?>">Peruuta</a>
+        <button>Tallenna muutokset</button>
+    </div>
 </form>
 
 <script src="/assets/js/orders.js"></script>

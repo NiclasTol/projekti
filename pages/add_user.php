@@ -24,11 +24,21 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 }
 ?>
 
-<h3>Lisää käyttäjä</h3>
+<div class="heading">
+    <div>
+        <h1>Lisää käyttäjä</h1>
+        <p>Käyttäjän tiedot</p>
+    </div>
+</div>
+
 <?php FlashMessages::show(); ?>
-<form method="post">
+
+<form method="post" class="card pad narrow">
     <?php echo CSRF::hidden_field(); ?>
-    <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" autofocus /><br />
-    <label>Salasana:</label> <input type="password" name="password" /><br />
-    <button class="button">Lisää käyttäjä</button>
+    <label>Käyttäjänimi<input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" autofocus /></label>
+    <label>Salasana<input type="password" name="password" /></label>
+    <div class="form-actions">
+        <a class="button secondary" href="/index.php?page=users">Peruuta</a>
+        <button>Lisää käyttäjä</button>
+    </div>
 </form>

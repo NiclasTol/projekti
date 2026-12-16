@@ -40,10 +40,10 @@ document.addEventListener( "click", function( e ) {
         row.insertAdjacentHTML( "beforebegin", `
             <tr class="order-row">
                 <td><input type="text" name="description[]" /></td>
-                <td><input type="text" name="quantity[]" size="5" /></td>
-                <td><input type="text" name="unit_price[]" size="5" /></td>
-                <td class="number row-total">0,00</td>
-                <td><a href="#" class="delete-row">Poista</a></td>
+                <td><input type="text" name="quantity[]" /></td>
+                <td><input type="text" name="unit_price[]" /></td>
+                <td class="money row-total">0,00</td>
+                <td><a href="#" class="button danger small delete-row">Poista</a></td>
             </tr>
         ` );
 

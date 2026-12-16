@@ -67,32 +67,60 @@ if( $download_order_id > 0 ) {
 }
 
 $orders = get_orders( $db );
+
+$total = 0;
+$invoice_count = 0;
+
+foreach( $orders as $order ) {
+    $total = $total + get_order_total( $order->id, $db );
+
+    if( $order->invoiced ) {
+        $invoice_count = $invoice_count + 1;
+    }
+}
 ?>
 
-<h3>Tilaukset</h3>
-<p><a class="button" href="/index.php?page=add_order">Lisää uusi tilaus</a></p>
-<table class="table">
-    <tr>
-        <th>Nro</th>
-        <th>Yritys</th>
-        <th>Kommentti</th>
-        <th class="number">Loppusumma</th>
-        <th>Toiminnot</th>
-    </tr>
-<?php
-$total = 0;
+<div class="heading">
+    <div>
+        <h1>Tilaukset</h1>
+        <p>Hallinnoi tilauksia ja laskuja yhdessä paikassa.</p>
+    </div>
+    <a class="button" href="/index.php?page=add_order">＋ Lisää uusi tilaus</a>
+</div>
 
+<div class="stats">
+    <div class="stat"><span>Tilauksia yhteensä</span><strong><?php echo count( $orders ); ?></strong></div>
+    <div class="stat"><span>Tilausten arvo</span><strong><?php echo number_format( $total, 2, ",", " " ); ?> €</strong></div>
+    <div class="stat"><span>Laskuja</span><strong><?php echo $invoice_count; ?></strong></div>
+</div>
+
+<div class="card">
+    <div class="toolbar">
+        <h2>Kaikki tilaukset</h2>
+    </div>
+    <div class="scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nro</th>
+                    <th>Yritys</th>
+                    <th>Kommentti</th>
+                    <th class="money">Loppusumma</th>
+                    <th>Toiminnot</th>
+                </tr>
+            </thead>
+            <tbody>
+<?php
 if( count( $orders ) === 0 ) {
     echo '
-        <tr>
-            <td colspan="5">Ei tilauksia</td>
-        </tr>
+                <tr>
+                    <td colspan="5">Ei tilauksia</td>
+                </tr>
     ';
 }
 
 foreach( $orders as $order ) {
     $order_total = get_order_total( $order->id, $db );
-    $total = $total + $order_total;
 
     $row_class = "";
     $buttons = "";
@@ -101,44 +129,49 @@ foreach( $orders as $order ) {
         $row_class = "invoiced";
 
         if( $order->invoice_number > 0 ) {
-            $buttons = '<a class="action" href="/index.php?page=orders&download_invoice=' . intval( $order->id ) . '">Lataa lasku #' . intval( $order->invoice_number ) . '</a>';
+            $buttons = '<a class="button secondary small" href="/index.php?page=orders&download_invoice=' . intval( $order->id ) . '" target="_blank">↓ Lasku #' . intval( $order->invoice_number ) . '</a>';
         }
     } else {
         $buttons = '
-            <a class="action" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
+            <a class="button secondary small" href="/index.php?page=edit_order&id=' . intval( $order->id ) . '">Muokkaa</a>
             <form method="post" class="inline-form">
                 <input type="hidden" name="invoice" value="' . intval( $order->id ) . '" />
                 ' . CSRF::hidden_field() . '
-                <button class="action" onclick="return confirm(\'Haluatko varmasti laskuttaa tilauksen?\')">Laskuta</button>
+                <button class="small" onclick="return confirm(\'Haluatko varmasti laskuttaa tilauksen?\')">Laskuta</button>
             </form>
             <form method="post" class="inline-form">
                 <input type="hidden" name="delete" value="' . intval( $order->id ) . '" />
                 ' . CSRF::hidden_field() . '
-                <button class="action action-delete" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</button>
+                <button class="danger small" onclick="return confirm(\'Haluatko varmasti poistaa tilauksen?\')">Poista</button>
             </form>
         ';
     }
 
     echo '
-        <tr class="' . $row_class . '">
-            <td>' . intval( $order->id ) . '</td>
-            <td>' . htmlspecialchars( $order->company ) . '</td>
-            <td>' . htmlspecialchars( $order->comment ) . '</td>
-            <td class="number">' . number_format( $order_total, 2, ",", " " ) . ' €</td>
-            <td>
-                <a class="action" href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a>
-                ' . $buttons . '
-            </td>
-        </tr>
+                <tr class="' . $row_class . '">
+                    <td>' . intval( $order->id ) . '</td>
+                    <td><b>' . htmlspecialchars( $order->company ) . '</b></td>
+                    <td>' . htmlspecialchars( $order->comment ) . '</td>
+                    <td class="money">' . number_format( $order_total, 2, ",", " " ) . ' €</td>
+                    <td>
+                        <div class="actions">
+                            <a class="button secondary small" href="/index.php?page=view_order&id=' . intval( $order->id ) . '">Näytä</a>
+                            ' . $buttons . '
+                        </div>
+                    </td>
+                </tr>
     ';
 }
-
-echo '
-    <tr>
-        <td colspan="3"><strong>Yhteensä</strong></td>
-        <td class="number"><strong>' . number_format( $total, 2, ",", " " ) . ' €</strong></td>
-        <td></td>
-    </tr>
-';
 ?>
-</table>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3"><b>Yhteensä</b></td>
+                    <td class="money"><b><?php echo number_format( $total, 2, ",", " " ); ?> €</b></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="foot">Näytetään <?php echo count( $orders ); ?> tilausta</div>
+</div>
