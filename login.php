@@ -85,7 +85,7 @@ button:hover {
 <h1>Kirjaudu sisään</h1>
 
 <label for="username">Käyttäjätunnus:</label>
-<input type="text" name="username" value="<?php echo htmlspecialchars( $username ); ?>">
+<input type="text" name="username" value="<?php echo htmlspecialchars( $username ); ?>" autofocus>
 
 <label for="password">Salasana:</label>
 <input type="password" name="password">

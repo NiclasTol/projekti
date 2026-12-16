@@ -28,7 +28,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <?php FlashMessages::show(); ?>
 <form method="post">
     <?php echo CSRF::hidden_field(); ?>
-    <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" /><br />
+    <label>Käyttäjänimi:</label> <input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" autofocus /><br />
     <label>Salasana:</label> <input type="password" name="password" /><br />
     <button class="button">Lisää käyttäjä</button>
 </form>

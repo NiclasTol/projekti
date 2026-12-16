@@ -47,13 +47,29 @@ document.addEventListener( "click", function( e ) {
             </tr>
         ` );
 
+        row.previousElementSibling.querySelector( "[name='description[]']" ).focus();
+
         return;
     }
 
     if( e.target.closest( ".delete-row" ) ) {
         e.preventDefault();
-        e.target.closest( "tr" ).remove();
+
+        const tr = e.target.closest( "tr" );
+        let nextRow = tr.nextElementSibling;
+
+        if( ! nextRow.classList.contains( "order-row" ) ) {
+            nextRow = tr.previousElementSibling;
+        }
+
+        tr.remove();
         updateTotal();
+
+        if( nextRow.classList.contains( "order-row" ) ) {
+            nextRow.querySelector( ".delete-row" ).focus();
+        } else {
+            document.querySelector( "#add-row" ).focus();
+        }
 
         return;
     }

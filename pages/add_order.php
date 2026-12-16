@@ -73,7 +73,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
 <form method='post'>
     <?php echo CSRF::hidden_field(); ?>
-    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $company ); ?>" /><br />
+    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $company ); ?>" autofocus /><br />
     <label>Henkilö:</label> <input type="text" name="person" value="<?php echo htmlspecialchars( $person ); ?>" /><br />
     <label>Lähiosoite:</label> <input type="text" name="street_address" value="<?php echo htmlspecialchars( $street_address ); ?>" /><br />
     <label>Postinumero:</label> <input type="text" name="postal_code" value="<?php echo htmlspecialchars( $postal_code ); ?>" /><br />

@@ -73,7 +73,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 <?php FlashMessages::show(); ?>
 <form method="post">
     <?php echo CSRF::hidden_field(); ?>
-    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" /><br />
+    <label>Yritys:</label> <input type="text" name="company" value="<?php echo htmlspecialchars( $order->company ); ?>" autofocus /><br />
     <label>Henkilö:</label> <input type="text" name="person" value="<?php echo htmlspecialchars( $order->person ); ?>" /><br />
     <label>Lähiosoite:</label> <input type="text" name="street_address" value="<?php echo htmlspecialchars( $order->street_address ); ?>" /><br />
     <label>Postinumero:</label> <input type="text" name="postal_code" value="<?php echo htmlspecialchars( $order->postal_code ); ?>" /><br />
