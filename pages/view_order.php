@@ -17,6 +17,10 @@ $creator = get_user( $order->user_id, $db );
 
 <table>
     <tr>
+        <td>Numero</td>
+        <td><?php echo intval( $order->id ); ?></td>
+    </tr>
+    <tr>
         <td>Yritys</td>
         <td><?php echo htmlspecialchars( $order->company ); ?></td>
     </tr>

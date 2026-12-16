@@ -16,7 +16,7 @@ function delete_user( int $user_id, PDO $db ): void {
 }
 
 function get_orders( $db ) {
-    $rows = $db->query( "SELECT * FROM orders" )->fetchAll();
+    $rows = $db->query( "SELECT * FROM orders ORDER BY id DESC" )->fetchAll();
 
     $orders = [];
     foreach( $rows as $row ) {

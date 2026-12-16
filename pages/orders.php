@@ -73,6 +73,7 @@ $orders = get_orders( $db );
 <p><a class="button" href="/index.php?page=add_order">Lisää uusi tilaus</a></p>
 <table class="table">
     <tr>
+        <th>Nro</th>
         <th>Yritys</th>
         <th>Kommentti</th>
         <th class="number">Loppusumma</th>
@@ -84,7 +85,7 @@ $total = 0;
 if( count( $orders ) === 0 ) {
     echo '
         <tr>
-            <td colspan="4">Ei tilauksia</td>
+            <td colspan="5">Ei tilauksia</td>
         </tr>
     ';
 }
@@ -120,6 +121,7 @@ foreach( $orders as $order ) {
 
     echo '
         <tr class="' . $row_class . '">
+            <td>' . intval( $order->id ) . '</td>
             <td>' . htmlspecialchars( $order->company ) . '</td>
             <td>' . htmlspecialchars( $order->comment ) . '</td>
             <td class="number">' . number_format( $order_total, 2, ",", " " ) . ' €</td>
@@ -133,7 +135,7 @@ foreach( $orders as $order ) {
 
 echo '
     <tr>
-        <td colspan="2"><strong>Yhteensä</strong></td>
+        <td colspan="3"><strong>Yhteensä</strong></td>
         <td class="number"><strong>' . number_format( $total, 2, ",", " " ) . ' €</strong></td>
         <td></td>
     </tr>
