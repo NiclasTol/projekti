@@ -48,6 +48,7 @@ PHP:llä tehty tilausjärjestelmä, jossa voi hallita tilauksia ja käyttäjiä 
 5. Käynnistä ohjelma paikallisesti:
 
    ```
+   cd public
    php -S localhost:8080
    ```
 
@@ -66,3 +67,4 @@ PHP:llä tehty tilausjärjestelmä, jossa voi hallita tilauksia ja käyttäjiä 
 - `src/`: luokat (`Order`, `OrderRow`, `User`, `Request`, `FlashMessages`, `CSRF`)
 - `functions.php`: tietokanta- ja Laskuhari-funktiot
 - `database.sql`: tietokannan rakenne
+- `db_connect.php`: tietokantayhteys

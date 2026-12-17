@@ -1,4 +1,6 @@
 <?php
+$username = "";
+
 if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
     $username = trim( Request::post_string( "username" ) );
     $password = trim( Request::post_string( "password" ) );
@@ -35,7 +37,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
 
 <form method="post" class="card pad narrow">
     <?php echo CSRF::hidden_field(); ?>
-    <label>Käyttäjänimi<input type="text" name="username" value="<?php echo htmlspecialchars( $username ?? "" ); ?>" autofocus /></label>
+    <label>Käyttäjänimi<input type="text" name="username" value="<?php echo htmlspecialchars( $username ); ?>" autofocus /></label>
     <label>Salasana<input type="password" name="password" /></label>
     <div class="form-actions">
         <a class="button secondary" href="/index.php?page=users">Peruuta</a>

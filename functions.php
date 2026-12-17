@@ -1,12 +1,4 @@
 <?php
-$settings = require( "settings.php" );
-
-$db = new PDO(
-    dsn: "mysql:dbname=" . $settings["dbname"],
-    username: $settings["username"],
-    password: $settings["password"],
-);
-
 function delete_user( int $user_id, PDO $db ): void {
     $stmt = $db->prepare( "DELETE FROM users WHERE id = :id" );
 
@@ -15,7 +7,10 @@ function delete_user( int $user_id, PDO $db ): void {
     ] );
 }
 
-function get_orders( $db ) {
+/**
+ * @return array<Order>
+ */
+function get_orders( PDO $db ): array {
     $rows = $db->query( "SELECT * FROM orders ORDER BY id DESC" )->fetchAll();
 
     $orders = [];

@@ -44,8 +44,6 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
         FlashMessages::error( "Lisää vähintään yksi rivi" );
     } elseif( strlen( $company ) === 0 ) {
         FlashMessages::error( "Yritys puuttuu" );
-    } elseif( strlen( $comment ) === 0 ) {
-        FlashMessages::error( "Kommentti puuttuu" );
     } elseif( strlen( $postal_code ) > 0 && ! ctype_digit( $postal_code ) ) {
         FlashMessages::error( "Postinumerossa saa olla vain numeroita" );
     } else {
