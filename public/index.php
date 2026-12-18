@@ -49,18 +49,19 @@ $section = $users_active ? "Käyttäjät" : "Tilaukset";
                 <small>HALLINTA</small>
                 <a href="/index.php?page=orders" class="<?php echo $users_active ? "" : "active"; ?>"><svg viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>Tilaukset</a>
                 <a href="/index.php?page=users" class="<?php echo $users_active ? "active" : ""; ?>"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"></circle><path d="M3 20v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6M21 20v-2a6 6 0 0 0-3-5"></path></svg>Käyttäjät</a>
+            </nav>
+            <div class="account">
                 <form method="post">
                     <input type="hidden" name="logout" value="1" />
                     <?php echo CSRF::hidden_field(); ?>
                     <button class="logout" onclick="return confirm('Haluatko varmasti kirjautua ulos?')">↪ Kirjaudu ulos</button>
                 </form>
-            </nav>
-            <div class="account"><span class="avatar"><?php echo htmlspecialchars( $initial ); ?></span> <?php echo htmlspecialchars( $username ); ?></div>
+            </div>
         </aside>
         <div>
             <header>
                 <span>Hallinta / <strong><?php echo $section; ?></strong></span>
-                <span class="avatar"><?php echo htmlspecialchars( $initial ); ?></span>
+                <a class="avatar" href="/index.php?page=edit_user&id=<?php echo intval( get_current_user_id() ); ?>" title="Muokkaa omia tietoja"><?php echo htmlspecialchars( $initial ); ?></a>
             </header>
             <main>
                 <?php

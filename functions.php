@@ -361,6 +361,11 @@ function create_invoice( Order $order, array $order_rows ): ?array {
         ];
     }
 
+    $street_lines = [];
+
+    if( $order->street_address !== "" ) {
+        $street_lines[] = $order->street_address;
+    }
     $ch = curl_init( "https://oma.laskuhari.fi/api/v1/invoices" );
 
     curl_setopt( $ch, CURLOPT_RETURNTRANSFER, true );
@@ -373,7 +378,7 @@ function create_invoice( Order $order, array $order_rows ): ?array {
         "billing_address" => [
             "company" => $order->company,
             "person" => $order->person,
-            "street_lines" => [ $order->street_address ],
+            "street_lines" => $street_lines,
             "postcode" => $order->postal_code,
             "city" => $order->city,
         ],

@@ -592,3 +592,34 @@ tbody tr.invoiced td {
 .narrow label {
     margin-bottom: 16px;
 }
+
+@media (max-width: 800px) {
+    .account {
+        display: block;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .hide-mobile {
+        display: none;
+    }
+}
+
+@media (max-width: 450px) {
+    td,
+    th {
+        padding: 8px;
+    }
+
+    .money {
+        white-space: normal;
+    }
+}
+
+.account .logout {
+    justify-content: flex-start;
+    padding: 10px 16px;
+}

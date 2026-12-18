@@ -102,7 +102,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
                         <th>Nimike</th>
                         <th>Määrä</th>
                         <th>Hinta (€)</th>
-                        <th class="money">Yhteensä</th>
+                        <th class="money hide-mobile">Yhteensä</th>
                         <th>Poista</th>
                     </tr>
                 </thead>
@@ -114,7 +114,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
                                 <td><input type="text" name="description[]" value="' . htmlspecialchars( $row->description ) . '" /></td>
                                 <td><input type="text" name="quantity[]" value="' . number_format( $row->quantity, 2, ",", "" ) . '" /></td>
                                 <td><input type="text" name="unit_price[]" value="' . number_format( $row->unit_price, 2, ",", "" ) . '" /></td>
-                                <td class="money row-total">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . '</td>
+                                <td class="money row-total hide-mobile">' . number_format( $row->quantity * $row->unit_price, 2, ",", " " ) . '</td>
                                 <td><a href="#" class="button danger small delete-row">Poista</a></td>
                             </tr>
                         ';
@@ -124,7 +124,7 @@ if( $_SERVER["REQUEST_METHOD"] === "POST" ) {
                         <td><input type="text" name="description[]" /></td>
                         <td><input type="text" name="quantity[]" /></td>
                         <td><input type="text" name="unit_price[]" /></td>
-                        <td class="money row-total">0,00</td>
+                        <td class="money row-total hide-mobile">0,00</td>
                         <td><a href="#" class="button danger small delete-row">Poista</a></td>
                     </tr>
                     <tr id="add-row-tr">

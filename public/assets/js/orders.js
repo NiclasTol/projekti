@@ -42,7 +42,7 @@ document.addEventListener( "click", function( e ) {
                 <td><input type="text" name="description[]" /></td>
                 <td><input type="text" name="quantity[]" /></td>
                 <td><input type="text" name="unit_price[]" /></td>
-                <td class="money row-total">0,00</td>
+                <td class="money row-total hide-mobile">0,00</td>
                 <td><a href="#" class="button danger small delete-row">Poista</a></td>
             </tr>
         ` );

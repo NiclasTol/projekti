@@ -104,7 +104,7 @@ foreach( $orders as $order ) {
                 <tr>
                     <th>Nro</th>
                     <th>Yritys</th>
-                    <th>Kommentti</th>
+                    <th class="hide-mobile">Kommentti</th>
                     <th class="money">Loppusumma</th>
                     <th>Toiminnot</th>
                 </tr>
@@ -151,7 +151,7 @@ foreach( $orders as $order ) {
                 <tr class="' . $row_class . '">
                     <td>' . intval( $order->id ) . '</td>
                     <td><b>' . htmlspecialchars( $order->company ) . '</b></td>
-                    <td>' . htmlspecialchars( $order->comment ) . '</td>
+                    <td class="hide-mobile">' . htmlspecialchars( $order->comment ) . '</td>
                     <td class="money">' . number_format( $order_total, 2, ",", " " ) . ' €</td>
                     <td>
                         <div class="actions">
@@ -166,7 +166,8 @@ foreach( $orders as $order ) {
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="3"><b>Yhteensä</b></td>
+                    <td colspan="2"><b>Yhteensä</b></td>
+                    <td class="hide-mobile"></td>
                     <td class="money"><b><?php echo number_format( $total, 2, ",", " " ); ?> €</b></td>
                     <td></td>
                 </tr>
